@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ünsal Bıçakçı A.Ş. — Gündem, Köşe Yazıları ve Kültür Portalı</title>
+  <title>Ünsal Bıçakçı Haber — Son Dakika, İllerden, Gündem, Ekonomi</title>
   <style>
     :root {
-      --bg: #f4f5f7;
+      --bg: #f1f3f6;
       --paper: #ffffff;
-      --ink: #16181d;
-      --muted: #5a606d;
-      --line: #dfe3ea;
-      --red: #c81e1e;
-      --navy: #0f2942;
+      --ink: #111827;
+      --muted: #4b5563;
+      --line: #e5e7eb;
+      --red: #dc2626;
+      --dark: #0f172a;
+      --blue: #1d4ed8;
     }
 
     * { box-sizing: border-box; }
@@ -21,26 +22,29 @@
       margin: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      line-height: 1.55;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
     }
 
+    /* 1. Kayan Son Dakika Şeridi */
     .ticker {
-      background: var(--navy);
+      background: var(--dark);
       color: #fff;
       font-size: 13px;
-      padding: 8px 16px;
+      padding: 8px 14px;
       display: flex;
       gap: 12px;
       align-items: center;
-      overflow-x: auto;
-      white-space: nowrap;
+      overflow: hidden;
+      position: sticky;
+      top: 0;
+      z-index: 50;
     }
 
     .ticker-badge {
       background: var(--red);
       color: #fff;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 11px;
       letter-spacing: 0.06em;
       padding: 3px 8px;
@@ -48,390 +52,62 @@
       flex-shrink: 0;
     }
 
-    .wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 18px 16px 56px;
+    .ticker-track { overflow: hidden; white-space: nowrap; flex: 1; }
+    .ticker-move {
+      display: inline-block;
+      padding-left: 100%;
+      animation: scroll-left 32s linear infinite;
+    }
+    .ticker:hover .ticker-move { animation-play-state: paused; }
+    @keyframes scroll-left {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
     }
 
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 14px 14px 50px; }
+
+    /* 2. Üst Logo & Tarih */
     header {
       background: var(--paper);
       border: 1px solid var(--line);
       border-top: 4px solid var(--red);
-      padding: 18px 22px;
+      padding: 14px 20px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .brand-kicker {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--red);
-    }
-
-    h1 {
-      margin: 2px 0 0;
-      font-size: clamp(24px, 4vw, 36px);
-      letter-spacing: -0.02em;
-    }
-
-    .meta {
-      font-size: 13px;
-      color: var(--muted);
-      text-align: right;
-    }
-
-    nav.portal-nav {
-      margin-top: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(244, 245, 247, 0.96);
-      padding: 8px 0;
-      backdrop-filter: blur(4px);
-    }
-
-    .nav-btn {
-      border: 1px solid var(--line);
-      background: var(--paper);
+    .logo {
+      font-size: clamp(22px, 3.6vw, 32px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
       color: var(--ink);
-      font-weight: 600;
+    }
+    .logo span { color: var(--red); }
+
+    .header-meta {
       font-size: 13px;
-      padding: 8px 14px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .nav-btn.active {
-      background: var(--red);
-      border-color: var(--red);
-      color: #fff;
-    }
-
-    .section-page { display: none; margin-top: 14px; }
-    .section-page.active { display: block; }
-
-    .portal-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-
-    @media (max-width: 860px) {
-      .portal-grid { grid-template-columns: 1fr; }
-      .meta { text-align: left; }
-    }
-
-    .panel, .card {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 18px;
-    }
-
-    .hero-tag {
-      display: inline-block;
-      background: #fee2e2;
-      color: var(--red);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 4px;
-      margin-bottom: 8px;
-    }
-
-    h2 { margin: 0 0 8px; font-size: clamp(22px, 3vw, 30px); line-height: 1.2; }
-    h3 { margin: 0 0 6px; font-size: 17px; line-height: 1.3; }
-
-    .side-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .side-list li {
-      padding: 10px 0;
-      border-bottom: 1px solid var(--line);
-      font-size: 14px;
-    }
-
-    .side-list li:last-child { border-bottom: none; }
-
-    .rank {
-      font-weight: 800;
-      color: var(--red);
-      margin-right: 6px;
-    }
-
-    .cards-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-      margin-top: 16px;
-    }
-
-    .card-photo {
-      width: 100%;
-      height: 175px;
-      object-fit: cover;
-      border-radius: 6px;
-      margin-bottom: 10px;
-      background: #e5e7eb;
-    }
-
-    .btn-sm {
-      margin-top: 10px;
-      border: 1px solid var(--navy);
-      background: transparent;
-      color: var(--navy);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 5px;
-      cursor: pointer;
-    }
-
-    .btn-sm:hover { background: var(--navy); color: #fff; }
-
-    .detail {
-      display: none;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--line);
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    .detail.open { display: block; }
-
-    .column-quote {
-      border-left: 3px solid var(--red);
-      padding-left: 12px;
-      color: var(--muted);
-      font-style: italic;
-      margin: 10px 0;
-    }
-
-    .era-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-    .era-btn {
-      border: 1px solid var(--line);
-      background: var(--paper);
-      padding: 8px 12px;
-      border-radius: 6px;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .era-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .era-content { display: none; }
-    .era-content.active { display: block; }
-
-    footer {
-      margin-top: 28px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-      font-size: 12px;
       color: var(--muted);
       display: flex;
+      gap: 14px;
+      align-items: center;
       flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
     }
-  </style>
-</head>
-<body>
-  <div class="ticker" aria-label="Son Dakika Şeridi">
-    <span class="ticker-badge">SON DAKİKA</span>
-    <span>Hakan Aydın köşe yazıları masasına katıldı • Gündem ve kültür dosyaları yayında • Hedef alan adı: unsalbicakci.com</span>
-  </div>
 
-  <div class="wrap">
-    <header>
-      <div>
-        <div class="brand-kicker">Gündem • Köşe Yazıları • Kültür</div>
-        <h1>Ünsal Bıçakçı A.Ş.</h1>
-      </div>
-      <div class="meta">
-        <div><strong>Sayı: 03</strong> • 5 Kişilik Yayın Kadrosu</div>
-        <div>Yönetim: Kerem Demir</div>
-      </div>
-    </header>
-
-    <nav class="portal-nav" aria-label="Portal Bölümleri">
-      <button class="nav-btn active" onclick="openSection('gundem', this)">Gündem</button>
-      <button class="nav-btn" onclick="openSection('kose', this)">Köşe Yazıları</button>
-      <button class="nav-btn" onclick="openSection('bilim', this)">Bilim</button>
-      <button class="nav-btn" onclick="openSection('tarih', this)">Tarih</button>
-      <button class="nav-btn" onclick="openSection('edebiyat', this)">Edebiyat</button>
-      <button class="nav-btn" onclick="openSection('sanat', this)">Sanat</button>
-      <button class="nav-btn" onclick="openSection('kunye', this)">Künye &amp; Ekip</button>
-    </nav>
-
-    <section id="gundem" class="section-page active">
-      <div class="portal-grid">
-        <div class="panel">
-          <img
-            class="card-photo"
-            src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Istanbul_skyline_at_dusk.jpg/1280px-Istanbul_skyline_at_dusk.jpg"
-            alt="Akşam saatlerinde kent silüeti"
-            loading="lazy"
-          />
-          <span class="hero-tag">MANŞET DOSYA</span>
-          <h2>Şehirlerin Hafızası: Değişen Sokak Adları Neyi Gizliyor?</h2>
-          <p>
-            Kentsel dönüşüm ve yeni ulaşım aksları mahalle sınırlarını yeniden çizerken, eski tabelalar
-            geçmişteki zanaatları ve göç rotalarını ele veriyor.
-          </p>
-          <button class="btn-sm" onclick="toggleDetail(this)">Hızlı Özet (3 Madde)</button>
-          <div class="detail">
-            1) Sokak adları ekonomik geçmişin izini taşır. 2) İsim değişimleri yerel bellekte kopukluk yaratabilir.
-            3) Dijital haritalar eski katmanları görünür kıldığında kent okuması derinleşir.
-          </div>
-        </div>
-
-        <aside class="panel">
-          <div class="brand-kicker" style="margin-bottom:8px;">ÇOK OKUNANLAR</div>
-          <ul class="side-list">
-            <li><span class="rank">01</span> Hakan Aydın: Hız çağında yavaş okumanın bedeli</li>
-            <li><span class="rank">02</span> DNA çift sarmalında saklı 4 harflik düzen</li>
-            <li><span class="rank">03</span> İlk Çağ'dan günümüze kırılma noktaları</li>
-            <li><span class="rank">04</span> Günlük dilden silinen ifadeler</li>
-          </ul>
-        </aside>
-      </div>
-    </section>
-
-    <section id="kose" class="section-page">
-      <div class="panel">
-        <div class="brand-kicker">KÖŞE YAZILARI</div>
-        <h2>Haftanın Yorumları</h2>
-      </div>
-      <div class="cards-3">
-        <article class="card">
-          <div class="brand-kicker">HAKAN AYDIN • KÖŞE YAZISI</div>
-          <h3>Hız Çağında Yavaş Okumanın Bedeli</h3>
-          <p class="column-quote">“Her şeyi aynı anda bilme iddiası, hiçbir şeyin yanında duramamaya dönüşüyor.”</p>
-          <p>
-            Gündem akışı uzadıkça cümleler kısalıyor; oysa bir meselenin arka planını anlamak için
-            ilk tepkiyi birkaç dakika ertelemek gerekiyor.
-          </p>
-        </article>
-        <article class="card">
-          <div class="brand-kicker">KEREM DEMİR • BAŞYAZI</div>
-          <h3>Hızlı Haber, Derin Bağlam</h3>
-          <p class="column-quote">“Portalın gücü manşet hızında değil, okuru yarın da geri getiren tutarlılıkta.”</p>
-          <p>
-            Ünsal Bıçakçı A.Ş. yayın çizgisini gündem notları, köşe yazıları ve kalıcı kültür dosyalarıyla dengeliyor.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section id="bilim" class="section-page">
-      <div class="panel">
-        <div class="brand-kicker">BİLİM MASASI</div>
-        <h2>Fotoğraflarla Bilim Dosyası</h2>
-      </div>
-      <div class="cards-3">
-        <article class="card">
-          <img class="card-photo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Crab_Nebula.jpg/800px-Crab_Nebula.jpg" alt="Yengeç Bulutsusu fotoğrafı" loading="lazy" />
-          <h3>Evren ve Yörüngeler</h3>
-          <p>Kütleçekim dengesi gezegen ve yıldız sistemlerinin düzenini korur.</p>
-          <button class="btn-sm" onclick="toggleDetail(this)">Detayı Oku</button>
-          <div class="detail">Işığın Güneş'ten Dünya'ya ulaşması yaklaşık 8 dakika 20 saniye sürer.</div>
-        </article>
-        <article class="card">
-          <img class="card-photo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/DNA_double_helix.svg/800px-DNA_double_helix.svg.png" alt="DNA çift sarmalı görseli" loading="lazy" />
-          <h3>Yaşamın Kodu: DNA</h3>
-          <p>Hücresel talimatların büyük bölümü baz dizilimlerinde taşınır.</p>
-          <button class="btn-sm" onclick="toggleDetail(this)">Detayı Oku</button>
-          <div class="detail">A, T, G ve C baz çiftleri genetik bilginin temel alfabesidir.</div>
-        </article>
-        <article class="card">
-          <img class="card-photo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Stylised_atom_with_three_Bohr_model_orbits_and_stylised_nucleus.svg/800px-Stylised_atom_with_three_Bohr_model_orbits_and_stylised_nucleus.svg.png" alt="Atom modeli görseli" loading="lazy" />
-          <h3>Atom ve Madde</h3>
-          <p>Çekirdek ve elektron etkileşimleri kimya ile elektriğin temelidir.</p>
-          <button class="btn-sm" onclick="toggleDetail(this)">Detayı Oku</button>
-          <div class="detail">Enerji düzeyleri arasındaki geçişler ışıma ve bağ oluşumunu belirler.</div>
-        </article>
-      </div>
-    </section>
-
-    <section id="tarih" class="section-page">
-      <div class="panel">
-        <div class="brand-kicker">TARİH ARŞİVİ</div>
-        <h2>İlk Çağ'dan Günümüze</h2>
-        <div class="era-tabs">
-          <button class="era-btn active" onclick="openEra('t1', this)">İlk Çağ</button>
-          <button class="era-btn" onclick="openEra('t2', this)">Orta Çağ</button>
-          <button class="era-btn" onclick="openEra('t3', this)">Yeni Çağ</button>
-          <button class="era-btn" onclick="openEra('t4', this)">Yakın Çağ &amp; Günümüz</button>
-        </div>
-        <div id="t1" class="era-content active"><strong>MÖ 3200 – MS 375:</strong> Yazının icadı, Hammurabi, Antik Yunan felsefesi ve Roma mirası.</div>
-        <div id="t2" class="era-content"><strong>375 – 1453:</strong> Kavimler Göçü, Beytü'l-Hikme, Malazgirt (1071) ve Magna Carta.</div>
-        <div id="t3" class="era-content"><strong>1453 – 1789:</strong> İstanbul'un fethi, matbaa, coğrafi keşifler ve bilimsel devrim.</div>
-        <div id="t4" class="era-content"><strong>1789 – Günümüz:</strong> Sanayi Devrimi, Cumhuriyet (1923), internet ve yapay zekâ.</div>
-      </div>
-    </section>
-
-    <section id="edebiyat" class="section-page">
-      <div class="cards-3">
-        <article class="card"><h3>“Kulağına küpe olmak”</h3><p>Tecrübeden çıkarılan kalıcı ders.</p></article>
-        <article class="card"><h3>“Gönlü gani”</h3><p>Paylaşmaktan çekinmeyen cömert tavır.</p></article>
-      </div>
-    </section>
-
-    <section id="sanat" class="section-page">
-      <div class="cards-3">
-        <article class="card"><h3>Işık ve Kompozisyon</h3><p>Eserdeki odak noktasını ilk 5 saniyede yakalamak.</p></article>
-        <article class="card"><h3>Malzeme ve Ticaret</h3><p>Taş, pigment ve dokunun coğrafi kökeni.</p></article>
-      </div>
-    </section>
-
-    <section id="kunye" class="section-page">
-      <div class="cards-3">
-        <article class="card"><div class="brand-kicker">CEO</div><h3>Kerem Demir</h3><p>Yayın çizgisi ve başyazılar.</p></article>
-        <article class="card"><div class="brand-kicker">EDİTÖR</div><h3>Elif Kaya</h3><p>Haber spotları ve dosya kurgusu.</p></article>
-        <article class="card"><div class="brand-kicker">KÖŞE YAZARI</div><h3>Hakan Aydın</h3><p>Haftalık yorum ve denemeler.</p></article>
-        <article class="card"><div class="brand-kicker">KOD &amp; TASARIM</div><h3>Emre Arslan</h3><p>Portal düzeni ve mobil uyum.</p></article>
-        <article class="card"><div class="brand-kicker">DAĞITIM</div><h3>Zeynep Şahin</h3><p>DNS, HTTPS ve yayın takvimi.</p></article>
-      </div>
-    </section>
-
-    <footer>
-      <span>Ünsal Bıçakçı A.Ş. • Gündem, Köşe Yazıları &amp; Kültür Portalı</span>
-      <span>unsalbicakci.com</span>
-    </footer>
-  </div>
-
-  <script>
-    function openSection(id, btn) {
-      document.querySelectorAll('.section-page').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      if (btn) btn.classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    /* 3. Kategori Menüsü */
+    nav.cat-nav {
+      background: var(--red);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px;
+      padding: 0 8px;
+      position: sticky;
+      top: 35px;
+      z-index: 40;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     }
-    function openEra(id, btn) {
-      document.querySelectorAll('.era-content').forEach(e => e.classList.remove('active'));
-      document.querySelectorAll('.era-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      if (btn) btn.classList.add('active');
-    }
-    function toggleDetail(btn) {
-      const box = btn.nextElementSibling;
-      const open = box.classList.toggle('open');
-      btn.textContent = open ? 'Kapat' : 'Hızlı Özet (3 Madde)';
-    }
-  </script>
-</body>
-</html>
+
+    .cat-btn {
+      background
