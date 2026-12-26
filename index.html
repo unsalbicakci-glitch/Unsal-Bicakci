@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ünsal Bıçakçı Haber — Son Dakika, İllerden, Gündem, Ekonomi</title>
+  <title>Ünsal Bıçakçı Haber — Son Dakika, Dünya, İllerden, Gündem, Ekonomi</title>
   <style>
     :root {
       --bg: #f1f3f6;
@@ -56,7 +56,7 @@
     .ticker-move {
       display: inline-block;
       padding-left: 100%;
-      animation: scroll-left 32s linear infinite;
+      animation: scroll-left 36s linear infinite;
     }
     .ticker:hover .ticker-move { animation-play-state: paused; }
     @keyframes scroll-left {
@@ -482,11 +482,15 @@
     <span class="ticker-badge">SON DAKİKA</span>
     <div class="ticker-track">
       <div class="ticker-move">
-        <span>İstanbul, Ankara, İzmir, Antalya, Gaziantep ve Trabzon'dan yurt gündemi eklendi</span>
+        <span>Hürmüz Boğazı'nın batısında iki petrol tankerinde mayın patlaması bildirildi</span>
         <span style="margin:0 22px;opacity:.5;">•</span>
-        <span>Hakan Aydın'ın Gündem, Ekonomi, ABD–Türkiye ve Orta Doğu yazıları yayında</span>
+        <span>Suriye'de M4 karayolu 7 yıl aradan sonra yeniden ulaşıma açıldı</span>
         <span style="margin:0 22px;opacity:.5;">•</span>
-        <span>Ünsal Bıçakçı Haber yeni portal düzeniyle yayında: unsalbicakci.com</span>
+        <span>Türkiye–ABD hattında S-400, F-35 ve CAATSA başlıklarında yeni aşama</span>
+        <span style="margin:0 22px;opacity:.5;">•</span>
+        <span>Sinema dünyasından acı haber: Clint Eastwood 96 yaşında hayatını kaybetti</span>
+        <span style="margin:0 22px;opacity:.5;">•</span>
+        <span>2026'nın son süper Ay'ı (Soğuk Ay) gökyüzünde izleniyor</span>
       </div>
     </div>
   </div>
@@ -504,12 +508,12 @@
     <!-- Menü -->
     <nav class="cat-nav" aria-label="Haber Kategorileri">
       <button class="cat-btn active" onclick="filterNews('tumu', this)">Ana Sayfa</button>
+      <button class="cat-btn" onclick="filterNews('dunya', this)">Dünya</button>
       <button class="cat-btn" onclick="filterNews('iller', this)">İllerden</button>
       <button class="cat-btn" onclick="filterNews('gundem', this)">Gündem</button>
       <button class="cat-btn" onclick="filterNews('ekonomi', this)">Ekonomi</button>
       <button class="cat-btn" onclick="filterNews('spor', this)">Spor</button>
       <button class="cat-btn" onclick="filterNews('teknoloji', this)">Teknoloji</button>
-      <button class="cat-btn" onclick="filterNews('dunya', this)">Dünya</button>
       <button class="cat-btn" onclick="filterNews('yasam', this)">Yaşam</button>
       <button class="cat-btn" onclick="filterNews('kose', this)">Köşe Yazıları</button>
     </nav>
@@ -520,7 +524,7 @@
         type="search"
         id="site-search"
         class="search-input"
-        placeholder="İl, haber başlığı, köşe yazısı veya içerik ara (örn: Ankara, ABD, ekonomi)..."
+        placeholder="İl, dünya haberi, başlık veya köşe yazısı ara (örn: Hürmüz, S-400, Ankara)..."
         oninput="runSiteSearch()"
         aria-label="Haber ve köşe yazılarında ara"
       />
@@ -532,39 +536,39 @@
     <section class="hero-grid" id="hero-area">
       <div class="slider-box">
         <div class="slide active"
-          data-cat="Manşet"
-          data-title="Şehirlerin Yeni Dönemi: Ulaşım ve Mahalle Kültürü Yeniden Şekilleniyor"
-          data-meta="Elif Kaya • 26 Aralık 2026 • Gündem Masası"
+          data-cat="Dünya • Son Dakika"
+          data-title="Hürmüz Boğazı'nda İki Petrol Tankerinde Mayın Patlaması"
+          data-meta="Dış Haberler Masası • 26 Aralık 2026"
           data-img="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Istanbul_skyline_at_dusk.jpg/1280px-Istanbul_skyline_at_dusk.jpg"
-          data-body="Büyükşehirlerde ulaşım yatırımları ile mahalle dokusunun korunması arasındaki denge yeniden tartışılıyor. Uzmanlara göre yeni hatlar açılırken esnaf ve yaya koridorlarının planlamaya en baştan dahil edilmesi gerekiyor.||Dijital haritalar ve kamuya açık veri panelleri sayesinde vatandaşlar artık yalnızca varış süresini değil, güzergâh üzerindeki sosyal alanları da karşılaştırabiliyor.">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Istanbul_skyline_at_dusk.jpg/1280px-Istanbul_skyline_at_dusk.jpg" alt="İstanbul kent silüeti" />
+          data-body="İran Devrim Muhafızları, Hürmüz Boğazı'nın batısında deniz mayınına çarpan iki petrol tankerinde patlama yaşandığını duyurdu. Bölgede deniz trafiği ve enerji güvenliği yakından izleniyor.||Aynı saatlerde Gazze'de ateşkese rağmen süren saldırılarda can kaybının 74 bin 982'ye ulaştığı bildirilirken, Beyrut'ta Hizbullah destekçilerinin protestoları nedeniyle havalimanına ulaşım kesildi.">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Istanbul_skyline_at_dusk.jpg/1280px-Istanbul_skyline_at_dusk.jpg" alt="Küresel enerji ve boğaz güvenliği" />
           <div class="slide-caption">
-            <span class="badge">MANŞET</span>
-            <h2>Şehirlerin Yeni Dönemi: Ulaşım ve Mahalle Kültürü Yeniden Şekilleniyor</h2>
+            <span class="badge">SON DAKİKA • DÜNYA</span>
+            <h2>Hürmüz Boğazı'nda İki Petrol Tankerinde Mayın Patlaması</h2>
           </div>
         </div>
         <div class="slide"
-          data-cat="Başkent • Ankara"
-          data-title="Ankara'da Ulaşım ve Kentsel Dönüşüm Başlıkları Masada"
-          data-meta="Yurt Haberleri • 26 Aralık 2026"
-          data-img="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Anitkabir_Ankara_Turkey.jpg/1280px-Anitkabir_Ankara_Turkey.jpg"
-          data-body="Başkentte yeni raylı sistem bağlantıları ve altyapı yenileme çalışmaları hız kazandı. Yetkililer özellikle yoğun saatlerde aktarma sürelerini düşürmeye odaklanıyor.||Yeni düzenlemelerle birlikte tarihi merkez çevresindeki yaya koridorlarının genişletilmesi hedefleniyor.">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Anitkabir_Ankara_Turkey.jpg/1280px-Anitkabir_Ankara_Turkey.jpg" alt="Ankara görünümü" />
+          data-cat="Diplomasi • Türkiye–ABD"
+          data-title="S-400, F-35 ve CAATSA Hattında Yeni Aşama"
+          data-meta="Elif Kaya • 26 Aralık 2026 • Ankara"
+          data-img="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/US_Capitol_west_side.JPG/1280px-US_Capitol_west_side.JPG"
+          data-body="Miami'deki G20 Zirvesi'nde jeopolitik ayrılıklar öne çıkarken, Türkiye cephesinde S-400'lerin Endonezya'ya transferine başlandığı ve ABD ile S-400 / F-35 / CAATSA başlıklarında Aralık ayında önemli aşama kaydedildiği aktarılıyor.||Ankara–Washington hattındaki gelişmeler savunma sanayii ve bölgesel dengeler açısından yakından takip ediliyor.">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/US_Capitol_west_side.JPG/1280px-US_Capitol_west_side.JPG" alt="ABD Kongre Binası" />
           <div class="slide-caption">
-            <span class="badge" style="background:var(--blue);">İLLERDEN • ANKARA</span>
-            <h2>Ankara'da Ulaşım ve Kentsel Dönüşüm Başlıkları Masada</h2>
+            <span class="badge" style="background:var(--blue);">DİPLOMASİ</span>
+            <h2>S-400, F-35 ve CAATSA Hattında Yeni Aşama</h2>
           </div>
         </div>
         <div class="slide"
-          data-cat="Teknoloji & Bilim"
-          data-title="Uzay Gözlemlerinde Yeni Aşama: Derin Uzay Verileri Hızlanıyor"
+          data-cat="Bilim & Uzay"
+          data-title="2026'nın Son Süper Ay'ı: 'Soğuk Ay' Gökyüzünde"
           data-meta="Bilim Masası • 26 Aralık 2026"
           data-img="https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Crab_Nebula.jpg/1280px-Crab_Nebula.jpg"
-          data-body="Yeni nesil teleskoplar ve otomatik veri işleme boru hatları, bulutsu ve yıldız oluşum bölgelerindeki değişimleri çok daha kısa aralıklarla kayıt altına alıyor.">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Crab_Nebula.jpg/1280px-Crab_Nebula.jpg" alt="Derin uzay" />
+          data-body="2026 yılının son süper Ay'ı olarak bilinen Soğuk Ay, Dünya'ya daha yakın konumuyla normalden daha parlak ve büyük görünerek gökyüzü meraklılarına görsel şölen sunuyor.">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Crab_Nebula.jpg/1280px-Crab_Nebula.jpg" alt="Derin uzay ve gökyüzü" />
           <div class="slide-caption">
-            <span class="badge" style="background:#047857;">TEKNOLOJİ &amp; BİLİM</span>
-            <h2>Uzay Gözlemlerinde Yeni Aşama: Derin Uzay Verileri Hızlanıyor</h2>
+            <span class="badge" style="background:#047857;">BİLİM &amp; UZAY</span>
+            <h2>2026'nın Son Süper Ay'ı: "Soğuk Ay" Gökyüzünde</h2>
           </div>
         </div>
         <div class="slider-nums">
@@ -575,44 +579,181 @@
       </div>
 
       <aside class="side-box">
-        <div class="side-title">Öne Çıkanlar</div>
+        <div class="side-title">Dünya'dan Öne Çıkanlar</div>
         <div class="side-item"
-          data-cat="İstanbul"
-          data-title="İstanbul'da Boğaz ve deniz ulaşımında kış tarifesi düzenlemesi"
-          data-meta="Yurt Haberleri • 26 Aralık 2026"
+          data-cat="Suriye • Ulaşım"
+          data-title="M4 Karayolu 7 Yıl Aradan Sonra Yeniden Açıldı"
+          data-meta="Dış Haberler • 26 Aralık 2026"
+          data-img="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Gaziantep_Castle.jpg/640px-Gaziantep_Castle.jpg"
+          data-body="Suriye'de restorasyon çalışmaları tamamlanan stratejik M4 karayolu 7 yıl aradan sonra yeniden ulaşıma açıldı. Bölgesel ticaret ve lojistik hatları açısından önemli bir eşik geçildi.">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Gaziantep_Castle.jpg/320px-Gaziantep_Castle.jpg" alt="Bölge gündemi" />
+          <span>Suriye'de M4 karayolu 7 yıl sonra açıldı</span>
+        </div>
+        <div class="side-item"
+          data-cat="Avrupa & Ukrayna"
+          data-title="Kiev'de Füze Saldırısı Sonrası Su Kesintileri"
+          data-meta="Dış Haberler • 26 Aralık 2026"
           data-img="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Istanbul_skyline_at_dusk.jpg/640px-Istanbul_skyline_at_dusk.jpg"
-          data-body="Kış mevsimi şartlarıyla birlikte vapur ve motor hatlarında sefer saatleri yeniden planlandı; yoğun iskelelerde ek sefer seçeneği devreye alındı.">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Istanbul_skyline_at_dusk.jpg/320px-Istanbul_skyline_at_dusk.jpg" alt="İstanbul" />
-          <span>İstanbul'da deniz ulaşımında kış tarifesi düzenlemesi</span>
+          data-body="Kiev'de füze saldırısının ardından bazı bölgelerde su kesintileri bildirildi. Belçika'da ise koalisyon ortağı MR partisinin siber saldırı hedefi olduğu açıklandı.">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Istanbul_skyline_at_dusk.jpg/320px-Istanbul_skyline_at_dusk.jpg" alt="Avrupa gündemi" />
+          <span>Kiev'de su kesintisi; Belçika'da siber saldırı</span>
         </div>
         <div class="side-item"
-          data-cat="İzmir"
-          data-title="İzmir Körfezi ve kıyı düzenlemesinde yeni etap"
-          data-meta="Yurt Haberleri • 26 Aralık 2026"
-          data-img="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Izmir_Clock_Tower.jpg/640px-Izmir_Clock_Tower.jpg"
-          data-body="Kıyı şeridinde bisiklet yolları, yürüyüş alanları ve taşkın önleme altyapısı tek proje takviminde birleştiriliyor.">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Izmir_Clock_Tower.jpg/320px-Izmir_Clock_Tower.jpg" alt="İzmir" />
-          <span>İzmir Körfezi ve kıyı düzenlemesinde yeni etap</span>
+          data-cat="Sağlık"
+          data-title="ABD'de M Çiçeği Uyarısı ve Kızamık Artışı"
+          data-meta="Sağlık Servisi • 26 Aralık 2026"
+          data-img="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/DNA_double_helix.svg/640px-DNA_double_helix.svg.png"
+          data-body="ABD sağlık otoriteleri M çiçeği virüsü uyarısı yayınlarken, kızamık vakalarındaki artışa karşı aşı ve erken bildirim çağrısı yapıldı.">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/DNA_double_helix.svg/320px-DNA_double_helix.svg.png" alt="Sağlık" />
+          <span>ABD'de M çiçeği uyarısı ve kızamık artışı</span>
         </div>
         <div class="side-item"
-          data-cat="Ekonomi"
-          data-title="Hakan Aydın: 2027'ye girerken üretim ve enerji dengesi"
-          data-meta="Hakan Aydın • 26 Aralık 2026"
-          data-img="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Stylised_atom_with_three_Bohr_model_orbits_and_stylised_nucleus.svg/800px-Stylised_atom_with_three_Bohr_model_orbits_and_stylised_nucleus.svg.png"
-          data-body="Türkiye ekonomisinin geleceği yalnızca kısa vadeli fiyat hareketleriyle değil, verimlilik artışı ve enerji faturasının kompozisyonuyla ölçülecek.">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Stylised_atom_with_three_Bohr_model_orbits_and_stylised_nucleus.svg/320px-Stylised_atom_with_three_Bohr_model_orbits_and_stylised_nucleus.svg.png" alt="Ekonomi" />
-          <span>Hakan Aydın: 2027'ye girerken üretim ve enerji dengesi</span>
-        </div>
-        <div class="side-item"
-          data-cat="Antalya"
-          data-title="Antalya'da turizm sezonu dışı kültür ve spor rotaları"
-          data-meta="Yurt Haberleri • 26 Aralık 2026"
+          data-cat="Kültür & Sanat"
+          data-title="Clint Eastwood 96 Yaşında Hayatını Kaybetti"
+          data-meta="Kültür Sanat • 26 Aralık 2026"
           data-img="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Kaleici_Antalya.jpg/640px-Kaleici_Antalya.jpg"
-          data-body="Kaleiçi ve antik kent bağlantılı yürüyüş rotaları, kış aylarında bölge esnafına ve iç turizme canlılık kazandırıyor.">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Kaleici_Antalya.jpg/320px-Kaleici_Antalya.jpg" alt="Antalya" />
-          <span>Antalya'da kış dönemi kültür ve spor rotaları</span>
+          data-body="Sinema tarihine hem oyuncu hem yönetmen olarak damga vuran efsane isim Clint Eastwood, 96 yaşında hayatını kaybetti.">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Kaleici_Antalya.jpg/320px-Kaleici_Antalya.jpg" alt="Kültür sanat" />
+          <span>Clint Eastwood 96 yaşında hayatını kaybetti</span>
         </div>
       </aside>
+    </section>
+
+    <!-- GÜNCEL & DÜNYA HABERLERİ -->
+    <div class="sec-head" id="news-head">
+      <h3>Güncel &amp; Dünya Haberleri</h3>
+    </div>
+
+    <section class="news-grid" id="news-list">
+      <article class="news-card" data-cat="dunya"
+        data-title="Orta Doğu'da Gerilim: Hürmüz, Gazze ve Beyrut Hattı"
+        data-meta="Dünya • Dış Haberler • 26 Aralık 2026"
+        data-body="İran Devrim Muhafızları Hürmüz Boğazı'nın batısında deniz mayınına çarpan iki petrol tankerinde patlama yaşandığını duyurdu.||Gazze'de ateşkese rağmen süren saldırılarda can kaybı 74 bin 982'ye çıktı. Beyrut'ta ise Hizbullah destekçilerinin protestoları nedeniyle havalimanına ulaşım kesildi.">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Istanbul_skyline_at_dusk.jpg/640px-Istanbul_skyline_at_dusk.jpg" alt="Orta Doğu gündemi" loading="lazy" />
+        <div class="news-body">
+          <span class="cat-tag">Dünya</span>
+          <h4>Orta Doğu'da Gerilim: Hürmüz, Gazze ve Beyrut Hattı</h4>
+          <p>Hürmüz'de iki tankerde patlama bildirildi; Beyrut'ta havalimanı yolu kapandı.</p>
+          <span class="read-hint">Haberi Oku →</span>
+        </div>
+      </article>
+
+      <article class="news-card" data-cat="dunya"
+        data-title="Suriye'de M4 Karayolu 7 Yıl Aradan Sonra Açıldı"
+        data-meta="Dünya • Bölge Masası • 26 Aralık 2026"
+        data-body="Restorasyonu tamamlanan M4 karayolu 7 yıl aradan sonra yeniden ulaşıma açıldı. Güzergâhın ticaret ve lojistik hareketliliğini artırması bekleniyor.">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Gaziantep_Castle.jpg/640px-Gaziantep_Castle.jpg" alt="Suriye M4 karayolu" loading="lazy" />
+        <div class="news-body">
+          <span class="cat-tag">Dünya</span>
+          <h4>Suriye'de M4 Karayolu 7 Yıl Aradan Sonra Açıldı</h4>
+          <p>Restorasyonu tamamlanan stratejik hat yeniden trafiğe açıldı.</p>
+          <span class="read-hint">Haberi Oku →</span>
+        </div>
+      </article>
+
+      <article class="news-card" data-cat="dunya"
+        data-title="Kiev'de Füze Saldırısı ve Belçika'da Siber Saldırı"
+        data-meta="Dünya • Avrupa Masası • 26 Aralık 2026"
+        data-body="Kiev'de füze saldırısının ardından su kesintileri bildirildi. Belçika'da ise koalisyon ortağı MR partisinin siber saldırı hedefi olduğu açıklandı.">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/US_Capitol_west_side.JPG/640px-US_Capitol_west_side.JPG" alt="Avrupa güvenlik" loading="lazy" />
+        <div class="news-body">
+          <span class="cat-tag">Dünya</span>
+          <h4>Kiev'de Su Kesintisi, Belçika'da Siber Saldırı</h4>
+          <p>Avrupa'da hem altyapı güvenliği hem siber savunma başlıkları alarm veriyor.</p>
+          <span class="read-hint">Haberi Oku →</span>
+        </div>
+      </article>
+
+      <article class="news-card" data-cat="dunya"
+        data-title="G20 Miami Zirvesi ve S-400 / F-35 / CAATSA Süreci"
+        data-meta="Dünya • Diplomasi • 26 Aralık 2026"
+        data-body="Miami'deki G20 Zirvesi'nde jeopolitik ayrılıklar öne çıkarken, Türkiye cephesinde S-400'lerin Endonezya'ya transferine başlandığı ve ABD ile S-400 / F-35 / CAATSA başlıklarında önemli aşama kaydedildiği aktarılıyor.">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Anitkabir_Ankara_Turkey.jpg/640px-Anitkabir_Ankara_Turkey.jpg" alt="Küresel diplomasi" loading="lazy" />
+        <div class="news-body">
+          <span class="cat-tag">Dünya</span>
+          <h4>G20 Miami ve S-400 / F-35 / CAATSA Başlıkları</h4>
+          <p>Türkiye–ABD hattında Aralık ayında dikkat çeken gelişmeler yaşanıyor.</p>
+          <span class="read-hint">Haberi Oku →</span>
+        </div>
+      </article>
+
+      <article class="news-card" data-cat="gundem"
+        data-title="Kentlerde Yeşil Alan ve Toplu Ulaşım Dengesi"
+        data-meta="Gündem • Elif Kaya • 26 Aralık 2026"
+        data-body="Yeni kentsel planlamalarda yaya öncelikli akslar, bisiklet yolları ve mahalle ölçeğinde yaşam alanları öne çıkıyor.">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Istanbul_skyline_at_dusk.jpg/640px-Istanbul_skyline_at_dusk.jpg" alt="Şehir manzarası" loading="lazy" />
+        <div class="news-body">
+          <span class="cat-tag">Gündem</span>
+          <h4>Kentlerde Yeşil Alan ve Toplu Ulaşım Dengesi</h4>
+          <p>Yeni planlamalarda yaya öncelikli akslar ve mahalle ölçeğinde yaşam alanları öne çıkıyor.</p>
+          <span class="read-hint">Haberi Oku →</span>
+        </div>
+      </article>
+
+      <article class="news-card" data-cat="ekonomi"
+        data-title="Dijital Üretim ve İhracatta Yeni Dönem"
+        data-meta="Ekonomi • Ekonomi Masası • 26 Aralık 2026"
+        data-body="Otomasyon ve veri odaklı tedarik zincirleri, KOBİ'lerden büyük ölçekli fabrikalara kadar maliyet yönetimini yeniden tanımlıyor.">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Stylised_atom_with_three_Bohr_model_orbits_and_stylised_nucleus.svg/640px-Stylised_atom_with_three_Bohr_model_orbits_and_stylised_nucleus.svg.png" alt="Enerji ve sanayi" loading="lazy" />
+        <div class="news-body">
+          <span class="cat-tag">Ekonomi</span>
+          <h4>Dijital Üretim ve İhracatta Yeni Dönem</h4>
+          <p>Otomasyon ve veri odaklı tedarik zincirleri maliyet yönetimini yeniden tanımlıyor.</p>
+          <span class="read-hint">Haberi Oku →</span>
+        </div>
+      </article>
+
+      <article class="news-card" data-cat="teknoloji"
+        data-title="2026'nın Son Süper Ay'ı: Soğuk Ay Gökyüzünde"
+        data-meta="Teknoloji &amp; Bilim • 26 Aralık 2026"
+        data-body="2026'nın son süper Ay'ı olarak adlandırılan Soğuk Ay gökyüzünde izleniyor. Astronomlar açık hava olan bölgelerde gözlem için en uygun saatleri paylaştı.">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Crab_Nebula.jpg/640px-Crab_Nebula.jpg" alt="Uzay teknolojileri" loading="lazy" />
+        <div class="news-body">
+          <span class="cat-tag">Teknoloji</span>
+          <h4>2026'nın Son Süper Ay'ı: Soğuk Ay Gökyüzünde</h4>
+          <p>Yılın son süper Ay'ı yüksek parlaklığıyla gözlemleniyor.</p>
+          <span class="read-hint">Haberi Oku →</span>
+        </div>
+      </article>
+
+      <article class="news-card" data-cat="yasam"
+        data-title="Sinema Efsanesi Clint Eastwood 96 Yaşında Vefat Etti"
+        data-meta="Yaşam &amp; Kültür • 26 Aralık 2026"
+        data-body="Dünya sinemasının unutulmaz oyuncu ve yönetmenlerinden Clint Eastwood, 96 yaşında hayatını kaybetti.||Yarım asrı aşan kariyerinde çok sayıda klasik yapıma imza atan usta isim için dünya çapında anma mesajları paylaşılıyor.">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Kaleici_Antalya.jpg/640px-Kaleici_Antalya.jpg" alt="Kültür sanat" loading="lazy" />
+        <div class="news-body">
+          <span class="cat-tag">Yaşam</span>
+          <h4>Sinema Efsanesi Clint Eastwood 96 Yaşında Vefat Etti</h4>
+          <p>Dünya sineması usta oyuncu ve yönetmenine veda ediyor.</p>
+          <span class="read-hint">Haberi Oku →</span>
+        </div>
+      </article>
+
+      <article class="news-card" data-cat="yasam"
+        data-title="ABD'de M Çiçeği Uyarısı ve Kızamık Vakalarında Artış"
+        data-meta="Yaşam &amp; Sağlık • 26 Aralık 2026"
+        data-body="ABD'de sağlık yetkilileri M çiçeği virüsü uyarısı yayınladı; ayrıca kızamık vakalarındaki artış nedeniyle bağışıklama takvimine uyulması çağrısı yapıldı.">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/DNA_double_helix.svg/640px-DNA_double_helix.svg.png" alt="Sağlık uyarısı" loading="lazy" />
+        <div class="news-body">
+          <span class="cat-tag">Yaşam</span>
+          <h4>ABD'de M Çiçeği Uyarısı ve Kızamık Artışı</h4>
+          <p>Sağlık otoritelerinden erken bildirim ve aşı uyarısı geldi.</p>
+          <span class="read-hint">Haberi Oku →</span>
+        </div>
+      </article>
+
+      <article class="news-card" data-cat="spor"
+        data-title="Hafta Sonu Maç Takvimi ve Derbi Öncesi Notlar"
+        data-meta="Spor • Spor Servisi • 26 Aralık 2026"
+        data-body="Ligde üst sıraları yakından ilgilendiren karşılaşmalarda orta saha presi ve kadro derinliği belirleyici olacak.">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Istanbul_skyline_at_dusk.jpg/640px-Istanbul_skyline_at_dusk.jpg" alt="Spor gündemi" loading="lazy" />
+        <div class="news-body">
+          <span class="cat-tag">Spor</span>
+          <h4>Hafta Sonu Maç Takvimi ve Derbi Öncesi Notlar</h4>
+          <p>Ligde üst sıraları yakından ilgilendiren karşılaşmalarda tüm gözler kritik puanlarda.</p>
+          <span class="read-hint">Haberi Oku →</span>
+        </div>
+      </article>
     </section>
 
     <!-- İLLERDEN HABERLER -->
@@ -634,7 +775,7 @@
         data-cat="İllerden • İstanbul"
         data-title="İstanbul'da Tarihi Yarımada ve Ulaşım Entegrasyonu"
         data-meta="İstanbul Muhabiri • 26 Aralık 2026"
-        data-body="İstanbul'da raylı sistem ve deniz hatları arasındaki aktarma noktalarında yönlendirme tabelaları ve yaya geçişleri yenileniyor.||Kültür rotalarını kullanan ziyaretçiler için dijital harita desteği tek uygulamada toplandı.">
+        data-body="İstanbul'da raylı sistem ve deniz hatları arasındaki aktarma noktalarında yönlendirme tabelaları ve yaya geçişleri yenileniyor.">
         <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Istanbul_skyline_at_dusk.jpg/640px-Istanbul_skyline_at_dusk.jpg" alt="İstanbul" loading="lazy" />
         <div class="news-body">
           <span class="city-badge">İstanbul</span><span class="cat-tag">Ulaşım</span>
@@ -648,7 +789,7 @@
         data-cat="İllerden • Ankara"
         data-title="Ankara'da Kış Altyapısı ve Başkent Bulvarları Çalışması"
         data-meta="Ankara Masası • 26 Aralık 2026"
-        data-body="Soğuk hava dalgası öncesinde Başkent'in ana arterlerinde tuzlama, mazgal temizliği ve toplu taşıma bakım ekipleri teyakkuza geçirildi.||Üniversite kampüsleri ile merkez arasındaki otobüs ring seferleri sınav dönemine göre esnetildi.">
+        data-body="Soğuk hava dalgası öncesinde Başkent'in ana arterlerinde tuzlama, mazgal temizliği ve toplu taşıma bakım ekipleri teyakkuza geçirildi.">
         <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Anitkabir_Ankara_Turkey.jpg/640px-Anitkabir_Ankara_Turkey.jpg" alt="Ankara" loading="lazy" />
         <div class="news-body">
           <span class="city-badge">Ankara</span><span class="cat-tag">Gündem</span>
@@ -715,91 +856,6 @@
       </article>
     </section>
 
-    <!-- GÜNCEL HABERLER -->
-    <div class="sec-head" id="news-head">
-      <h3>Güncel Haberler</h3>
-    </div>
-
-    <section class="news-grid" id="news-list">
-      <article class="news-card" data-cat="gundem"
-        data-title="Kentlerde Yeşil Alan ve Toplu Ulaşım Dengesi"
-        data-meta="Gündem • Elif Kaya • 26 Aralık 2026"
-        data-body="Yeni kentsel planlamalarda yaya öncelikli akslar, bisiklet yolları ve mahalle ölçeğinde yaşam alanları öne çıkıyor.">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Istanbul_skyline_at_dusk.jpg/640px-Istanbul_skyline_at_dusk.jpg" alt="Şehir manzarası" loading="lazy" />
-        <div class="news-body">
-          <span class="cat-tag">Gündem</span>
-          <h4>Kentlerde Yeşil Alan ve Toplu Ulaşım Dengesi</h4>
-          <p>Yeni planlamalarda yaya öncelikli akslar ve mahalle ölçeğinde yaşam alanları öne çıkıyor.</p>
-          <span class="read-hint">Haberi Oku →</span>
-        </div>
-      </article>
-
-      <article class="news-card" data-cat="ekonomi"
-        data-title="Dijital Üretim ve İhracatta Yeni Dönem"
-        data-meta="Ekonomi • Ekonomi Masası • 26 Aralık 2026"
-        data-body="Otomasyon ve veri odaklı tedarik zincirleri, KOBİ'lerden büyük ölçekli fabrikalara kadar maliyet yönetimini yeniden tanımlıyor.">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Stylised_atom_with_three_Bohr_model_orbits_and_stylised_nucleus.svg/640px-Stylised_atom_with_three_Bohr_model_orbits_and_stylised_nucleus.svg.png" alt="Enerji ve sanayi" loading="lazy" />
-        <div class="news-body">
-          <span class="cat-tag">Ekonomi</span>
-          <h4>Dijital Üretim ve İhracatta Yeni Dönem</h4>
-          <p>Otomasyon ve veri odaklı tedarik zincirleri maliyet yönetimini yeniden tanımlıyor.</p>
-          <span class="read-hint">Haberi Oku →</span>
-        </div>
-      </article>
-
-      <article class="news-card" data-cat="teknoloji"
-        data-title="Yapay Zekâ Destekli Bilim Araştırmaları Hız Kazandı"
-        data-meta="Teknoloji • Bilim Masası • 26 Aralık 2026"
-        data-body="Büyük veri setleri artık çok daha kısa sürede analiz edilip sınıflandırılabiliyor.">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Crab_Nebula.jpg/640px-Crab_Nebula.jpg" alt="Uzay teknolojileri" loading="lazy" />
-        <div class="news-body">
-          <span class="cat-tag">Teknoloji</span>
-          <h4>Yapay Zekâ Destekli Bilim Araştırmaları Hız Kazandı</h4>
-          <p>Büyük veri setleri artık çok daha kısa sürede analiz edilip sınıflandırılabiliyor.</p>
-          <span class="read-hint">Haberi Oku →</span>
-        </div>
-      </article>
-
-      <article class="news-card" data-cat="yasam"
-        data-title="Sağlıklı Uyku ve Ekran Süresi Arasındaki Bağlantı"
-        data-meta="Yaşam • Yaşam Servisi • 26 Aralık 2026"
-        data-body="Akşam saatlerinde parlak ekran ışığını azaltmak günlük odaklanmayı doğrudan destekliyor.">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/DNA_double_helix.svg/640px-DNA_double_helix.svg.png" alt="Sağlık ve yaşam" loading="lazy" />
-        <div class="news-body">
-          <span class="cat-tag">Yaşam</span>
-          <h4>Sağlıklı Uyku ve Ekran Süresi Arasındaki Bağlantı</h4>
-          <p>Akşam saatlerinde mavi ışığı azaltmak günlük odaklanmayı doğrudan destekliyor.</p>
-          <span class="read-hint">Haberi Oku →</span>
-        </div>
-      </article>
-
-      <article class="news-card" data-cat="spor"
-        data-title="Hafta Sonu Maç Takvimi ve Derbi Öncesi Notlar"
-        data-meta="Spor • Spor Servisi • 26 Aralık 2026"
-        data-body="Ligde üst sıraları yakından ilgilendiren karşılaşmalarda orta saha presi ve kadro derinliği belirleyici olacak.">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Istanbul_skyline_at_dusk.jpg/640px-Istanbul_skyline_at_dusk.jpg" alt="Spor gündemi" loading="lazy" />
-        <div class="news-body">
-          <span class="cat-tag">Spor</span>
-          <h4>Hafta Sonu Maç Takvimi ve Derbi Öncesi Notlar</h4>
-          <p>Ligde üst sıraları yakından ilgilendiren karşılaşmalarda tüm gözler kritik puanlarda.</p>
-          <span class="read-hint">Haberi Oku →</span>
-        </div>
-      </article>
-
-      <article class="news-card" data-cat="dunya"
-        data-title="Küresel İklim ve Enerji Gündeminde Öne Çıkan Başlıklar"
-        data-meta="Dünya • Dış Haberler • 26 Aralık 2026"
-        data-body="Uluslararası toplantılarda temiz enerji yatırımları ve kıyı kentlerinin uyumu ön planda.">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Crab_Nebula.jpg/640px-Crab_Nebula.jpg" alt="Dünya gündemi" loading="lazy" />
-        <div class="news-body">
-          <span class="cat-tag">Dünya</span>
-          <h4>Küresel İklim ve Enerji Gündeminde Öne Çıkan Başlıklar</h4>
-          <p>Uluslararası toplantılarda temiz enerji yatırımları ve şehir uyumu ön planda.</p>
-          <span class="read-hint">Haberi Oku →</span>
-        </div>
-      </article>
-    </section>
-
     <!-- KÖŞE YAZILARI -->
     <div class="sec-head" id="kose-head">
       <h3>Köşe Yazıları — Hakan Aydın &amp; Yayın Kurulu</h3>
@@ -818,7 +874,7 @@
         data-cat="Köşe Yazısı • Gündem"
         data-title="Gürültü Azaldığında Ne Kalır?"
         data-meta="Hakan Aydın • Kıdemli Köşe Yazarı • 26 Aralık 2026"
-        data-body="Gündem akışı hızlandıkça her başlığa anında tepki vermek bir refleks haline geliyor. Oysa 24 saat sonra hatırlanan meselelerin sayısı genellikle bir ya da ikidir.||Türkiye'de kamu tartışmalarının olgunlaşması için hız kadar doğrulama ve bağlam alışkanlığına ihtiyaç var.">
+        data-body="Gündem akışı hızlandıkça her başlığa anında tepki vermek bir refleks haline geliyor. Oysa 24 saat sonra hatırlanan meselelerin sayısı genellikle bir ya da ikidir.">
         <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Istanbul_skyline_at_dusk.jpg/640px-Istanbul_skyline_at_dusk.jpg" alt="İstanbul gündem" loading="lazy" />
         <div class="writer-body">
           <div class="writer-name">Hakan Aydın</div>
@@ -832,7 +888,7 @@
         data-cat="Köşe Yazısı • Ekonomi &amp; Türkiye"
         data-title="2027'ye Girerken Üretim, Enerji ve Güven Dengesi"
         data-meta="Hakan Aydın • Kıdemli Köşe Yazarı • 26 Aralık 2026"
-        data-body="Türkiye ekonomisinin geleceği yalnızca kısa vadeli fiyat hareketleriyle değil, verimlilik artışı ve enerji faturasının kompozisyonuyla ölçülecek.||İhracatta katma değer yükselirken iç piyasada öngörülebilirlik sağlandığında yatırım iştahı kalıcı hale gelir.">
+        data-body="Türkiye ekonomisinin geleceği yalnızca kısa vadeli fiyat hareketleriyle değil, verimlilik artışı ve enerji faturasının kompozisyonuyla ölçülecek.">
         <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Stylised_atom_with_three_Bohr_model_orbits_and_stylised_nucleus.svg/640px-Stylised_atom_with_three_Bohr_model_orbits_and_stylised_nucleus.svg.png" alt="Ekonomi ve enerji" loading="lazy" />
         <div class="writer-body">
           <div class="writer-name">Hakan Aydın</div>
@@ -846,7 +902,7 @@
         data-cat="Köşe Yazısı • ABD–Türkiye İlişkileri"
         data-title="İttifak, Rekabet ve Pragmatik Diplomasi"
         data-meta="Hakan Aydın • Kıdemli Köşe Yazarı • 26 Aralık 2026"
-        data-body="ABD–Türkiye hattında ilişkiler tek bir dosyaya sıkışmıyor; savunma sanayiinden ticaret koridorlarına kadar çok katmanlı bir pazarlık alanı sürüyor.||Ankara'nın bu denklemde en güçlü kartı, karşılıklı çıkarı somut projelere bağlayan tutarlı diplomasi.">
+        data-body="ABD–Türkiye hattında ilişkiler tek bir dosyaya sıkışmıyor; S-400, F-35 ve CAATSA başlıkları savunma sanayiinden ticaret koridorlarına kadar çok katmanlı bir pazarlık alanı oluşturuyor.">
         <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/US_Capitol_west_side.JPG/640px-US_Capitol_west_side.JPG" alt="Washington ABD Kongre Binası" loading="lazy" />
         <div class="writer-body">
           <div class="writer-name">Hakan Aydın</div>
@@ -860,8 +916,8 @@
         data-cat="Köşe Yazısı • Orta Doğu &amp; Türkiye"
         data-title="Bölgesel Fırtınada Komşuluk ve Hat Güvenliği"
         data-meta="Hakan Aydın • Kıdemli Köşe Yazarı • 26 Aralık 2026"
-        data-body="Orta Doğu'daki gerilim hatları Türkiye için doğrudan sınır güvenliği, lojistik ve insani diplomasi anlamına geliyor.||Çok aktörlü krizlerde iletişim kanallarını açık tutan denge politikaları öne çıkıyor.">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Gaziantep_Castle.jpg/640px-Gaziantep_Castle.jpg" alt="Bölge gündemi ve Gaziantep" loading="lazy" />
+        data-body="Hürmüz'deki tanker geriliminden Gazze ve Beyrut hattına kadar Orta Doğu'daki gelişmeler Türkiye için doğrudan sınır güvenliği, lojistik ve insani diplomasi anlamına geliyor.">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Gaziantep_Castle.jpg/640px-Gaziantep_Castle.jpg" alt="Bölge gündemi" loading="lazy" />
         <div class="writer-body">
           <div class="writer-name">Hakan Aydın</div>
           <div class="writer-role">Orta Doğu &amp; Türkiye</div>
@@ -874,7 +930,7 @@
         data-cat="Köşe Yazısı • Yaşam"
         data-title="Şehirde Yavaşlamak: Takvimin Dışında Kalan Saatler"
         data-meta="Hakan Aydın • Kıdemli Köşe Yazarı • 26 Aralık 2026"
-        data-body="Haftanın her dakikasını verimlilik tablosuna sığdırma çabası, kentte yaşayanların en temel ihtiyacını—dikkat dinlenmesini—aşındırıyor.||Bir kitabın ortasında durmak ya da plansız bir yürüyüş yapmak günün geri kalanını toparlar.">
+        data-body="Haftanın her dakikasını verimlilik tablosuna sığdırma çabası, kentte yaşayanların en temel ihtiyacını—dikkat dinlenmesini—aşındırıyor.">
         <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Kaleici_Antalya.jpg/640px-Kaleici_Antalya.jpg" alt="Sakin kent yaşamı" loading="lazy" />
         <div class="writer-body">
           <div class="writer-name">Hakan Aydın</div>
@@ -888,7 +944,7 @@
         data-cat="Başyazı • Yönetim"
         data-title="Hızlı Haber, Güvenilir Bağlam"
         data-meta="Kerem Demir • CEO &amp; Genel Yayın Yönetmeni • 26 Aralık 2026"
-        data-body="Okurun vaktini boşa harcamayan, net ve teyitli başlıklar kurmak; hız ile doğruluk arasındaki çizgiyi bilinçli korumaktan geçer.||Ünsal Bıçakçı Haber'de amaç yalnızca günün gürültüsünü tekrarlamak değil, olayın arkasındaki bağlamı da görünür kılmaktır.">
+        data-body="Okurun vaktini boşa harcamayan, net ve teyitli başlıklar kurmak; hız ile doğruluk arasındaki çizgiyi bilinçli korumaktan geçer.">
         <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Anitkabir_Ankara_Turkey.jpg/640px-Anitkabir_Ankara_Turkey.jpg" alt="Ankara başyazı" loading="lazy" />
         <div class="writer-body">
           <div class="writer-name">Kerem Demir</div>
@@ -932,7 +988,7 @@
         </defs>
         <rect width="800" height="450" fill="url(#g)"/>
         <text x="40" y="215" fill="#ffffff" font-family="system-ui, sans-serif" font-size="36" font-weight="800">ÜNSAL BIÇAKÇI HABER</text>
-        <text x="40" y="260" fill="#e5e7eb" font-family="system-ui, sans-serif" font-size="20">unsalbicakci.com • Gündem &amp; Kültür</text>
+        <text x="40" y="260" fill="#e5e7eb" font-family="system-ui, sans-serif" font-size="20">unsalbicakci.com • Gündem &amp; Dünya</text>
       </svg>
     `);
 
