@@ -368,7 +368,7 @@
       color: var(--blue);
     }
 
-    /* Köşe Yazarları (Gerçek Fotoğraflı) */
+    /* Köşe Yazarları */
     .writers-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
@@ -484,7 +484,7 @@
       <div class="ticker-move">
         <span>İstanbul, Ankara, İzmir, Antalya, Gaziantep ve Trabzon'dan yurt gündemi eklendi</span>
         <span style="margin:0 22px;opacity:.5;">•</span>
-        <span>Hakan Aydın'ın gerçek fotoğraflı Gündem, Ekonomi, ABD–Türkiye ve Orta Doğu yazıları yayında</span>
+        <span>Hakan Aydın'ın Gündem, Ekonomi, ABD–Türkiye ve Orta Doğu yazıları yayında</span>
         <span style="margin:0 22px;opacity:.5;">•</span>
         <span>Ünsal Bıçakçı Haber yeni portal düzeniyle yayında: unsalbicakci.com</span>
       </div>
@@ -800,7 +800,7 @@
       </article>
     </section>
 
-    <!-- KÖŞE YAZILARI (GERÇEK FOTOĞRAFLI) -->
+    <!-- KÖŞE YAZILARI -->
     <div class="sec-head" id="kose-head">
       <h3>Köşe Yazıları — Hakan Aydın &amp; Yayın Kurulu</h3>
       <div class="topic-filters" aria-label="Köşe Yazısı Konuları">
@@ -900,7 +900,7 @@
     </section>
 
     <footer>
-      <span><strong>Ünsal Bıçakçı A.Ş.</strong> • Künye: Kerem Demir • Elif Kaya • Hakan Aydın • Emre Arslan • Zeynep Şahin</span>
+      <span><strong>Ünsal Bıçakçı A.Ş.</strong> • Künye: Kerem Demir • Elif Kaya • Hakan Aydın • Emre Arslan • Zeynep Şahin • Mert Yılmaz</span>
       <span>unsalbicakci.com</span>
     </footer>
   </div>
@@ -922,6 +922,32 @@
   </div>
 
   <script>
+    const fallbackSvg = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0f172a"/>
+            <stop offset="100%" stop-color="#dc2626"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="450" fill="url(#g)"/>
+        <text x="40" y="215" fill="#ffffff" font-family="system-ui, sans-serif" font-size="36" font-weight="800">ÜNSAL BIÇAKÇI HABER</text>
+        <text x="40" y="260" fill="#e5e7eb" font-family="system-ui, sans-serif" font-size="20">unsalbicakci.com • Gündem &amp; Kültür</text>
+      </svg>
+    `);
+
+    function attachImageFallbacks() {
+      document.querySelectorAll("img").forEach(img => {
+        const applyFallback = () => {
+          if (img.dataset.fallbackDone) return;
+          img.dataset.fallbackDone = "1";
+          img.src = fallbackSvg;
+        };
+        img.addEventListener("error", applyFallback);
+        if (img.complete && img.naturalWidth === 0) applyFallback();
+      });
+    }
+
     function showSlide(index, btn) {
       document.querySelectorAll('.slide').forEach((s, i) => s.classList.toggle('active', i === index));
       document.querySelectorAll('.num-btn').forEach(b => b.classList.remove('active'));
@@ -994,4 +1020,115 @@
     const modal = document.getElementById('reader-modal');
 
     function openModalFromEl(el) {
-      const imgEl = el.query
+      const imgEl = el.querySelector('img');
+      const title = el.dataset.title || el.querySelector('h4, h2, span')?.textContent || '';
+      const cat = el.dataset.cat || el.querySelector('.cat-tag')?.textContent || 'HABER';
+      const meta = el.dataset.meta || 'Ünsal Bıçakçı Haber';
+      const imgSrc = el.dataset.img || (imgEl ? imgEl.src : '');
+      const bodyRaw = el.dataset.body || el.querySelector('p')?.textContent || '';
+
+      document.getElementById('modal-cat').textContent = cat;
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-meta').textContent = meta;
+
+      const modalImg = document.getElementById('modal-img');
+      if (imgSrc) {
+        modalImg.dataset.fallbackDone = "";
+        modalImg.src = imgSrc;
+        modalImg.alt = title;
+        modalImg.style.display = 'block';
+      } else {
+        modalImg.style.display = 'none';
+      }
+
+      const textBox = document.getElementById('modal-text');
+      textBox.innerHTML = '';
+      bodyRaw.split('||').forEach(part => {
+        const trimmed = part.trim();
+        if (!trimmed) return;
+        const p = document.createElement('p');
+        p.textContent = trimmed;
+        textBox.appendChild(p);
+      });
+
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function runSiteSearch() {
+      const q = document.getElementById('site-search').value.trim().toLocaleLowerCase('tr');
+      const status = document.getElementById('search-status');
+      const hero = document.getElementById('hero-area');
+      const illerHead = document.getElementById('iller-head');
+      const illerList = document.getElementById('iller-list');
+      const newsHead = document.getElementById('news-head');
+      const newsList = document.getElementById('news-list');
+      const koseHead = document.getElementById('kose-head');
+      const koseList = document.getElementById('kose-list');
+
+      if (!q) {
+        status.textContent = '';
+        const activeBtn = document.querySelector('.cat-btn.active');
+        if (activeBtn) activeBtn.click();
+        return;
+      }
+
+      hero.classList.add('hidden');
+      let totalMatches = 0;
+
+      const checkGroup = (selector, headEl, listEl) => {
+        let groupCount = 0;
+        document.querySelectorAll(selector).forEach(card => {
+          const haystack = [
+            card.dataset.title || '',
+            card.dataset.body || '',
+            card.dataset.cat || '',
+            card.dataset.meta || '',
+            card.textContent || ''
+          ].join(' ').toLocaleLowerCase('tr');
+
+          const match = haystack.includes(q);
+          card.classList.toggle('hidden', !match);
+          if (match) {
+            groupCount++;
+            totalMatches++;
+          }
+        });
+        headEl.classList.toggle('hidden', groupCount === 0);
+        listEl.classList.toggle('hidden', groupCount === 0);
+      };
+
+      checkGroup('.city-card', illerHead, illerList);
+      checkGroup('.news-card', newsHead, newsList);
+      checkGroup('.writer-card', koseHead, koseList);
+
+      status.textContent = totalMatches > 0
+        ? `${totalMatches} sonuç bulundu`
+        : 'Sonuç bulunamadı';
+    }
+
+    function clearSiteSearch() {
+      const input = document.getElementById('site-search');
+      input.value = '';
+      runSiteSearch();
+      input.focus();
+    }
+
+    document.querySelectorAll('.news-card, .city-card, .writer-card, .slide, .side-item').forEach(el => {
+      el.addEventListener('click', () => openModalFromEl(el));
+    });
+
+    modal.addEventListener('click', closeModal);
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+
+    attachImageFallbacks();
+  </script>
+</body>
+</html>
