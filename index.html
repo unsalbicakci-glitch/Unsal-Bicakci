@@ -121,6 +121,58 @@
     }
     .cat-btn:hover, .cat-btn.active { background: rgba(0,0,0,0.22); }
 
+    /* Arama Çubuğu */
+    .search-bar {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 10px 14px;
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 9px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--ink);
+      background: #f9fafb;
+    }
+
+    .search-input:focus {
+      outline: 2px solid var(--red);
+      background: #fff;
+    }
+
+    .search-clear {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .search-clear:hover {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+
+    .search-status {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
     /* 4. Ana Manşet + Sağ Kolon */
     .hero-grid {
       display: grid;
@@ -461,6 +513,20 @@
       <button class="cat-btn" onclick="filterNews('yasam', this)">Yaşam</button>
       <button class="cat-btn" onclick="filterNews('kose', this)">Köşe Yazıları</button>
     </nav>
+
+    <!-- Arama Çubuğu -->
+    <div class="search-bar" role="search">
+      <input
+        type="search"
+        id="site-search"
+        class="search-input"
+        placeholder="İl, haber başlığı, köşe yazısı veya içerik ara (örn: Ankara, ABD, ekonomi)..."
+        oninput="runSiteSearch()"
+        aria-label="Haber ve köşe yazılarında ara"
+      />
+      <button type="button" class="search-clear" onclick="clearSiteSearch()">Temizle</button>
+      <span id="search-status" class="search-status"></span>
+    </div>
 
     <!-- Manşet Slider + Sağ Liste -->
     <section class="hero-grid" id="hero-area">
@@ -882,7 +948,6 @@
       const koseHead = document.getElementById('kose-head');
       const koseList = document.getElementById('kose-list');
 
-      // Tümünü gizlemeden önce sıfırla
       hero.classList.toggle('hidden', cat !== 'tumu');
       illerHead.classList.toggle('hidden', !(cat === 'tumu' || cat === 'iller'));
       illerList.classList.toggle('hidden', !(cat === 'tumu' || cat === 'iller'));
@@ -929,53 +994,4 @@
     const modal = document.getElementById('reader-modal');
 
     function openModalFromEl(el) {
-      const imgEl = el.querySelector('img');
-      const title = el.dataset.title || el.querySelector('h4, h2, span')?.textContent || '';
-      const cat = el.dataset.cat || el.querySelector('.cat-tag')?.textContent || 'HABER';
-      const meta = el.dataset.meta || 'Ünsal Bıçakçı Haber';
-      const imgSrc = el.dataset.img || (imgEl ? imgEl.src : '');
-      const bodyRaw = el.dataset.body || el.querySelector('p')?.textContent || '';
-
-      document.getElementById('modal-cat').textContent = cat;
-      document.getElementById('modal-title').textContent = title;
-      document.getElementById('modal-meta').textContent = meta;
-
-      const modalImg = document.getElementById('modal-img');
-      if (imgSrc) {
-        modalImg.src = imgSrc;
-        modalImg.alt = title;
-        modalImg.style.display = 'block';
-      } else {
-        modalImg.style.display = 'none';
-      }
-
-      const textBox = document.getElementById('modal-text');
-      textBox.innerHTML = '';
-      bodyRaw.split('||').forEach(part => {
-        const trimmed = part.trim();
-        if (!trimmed) return;
-        const p = document.createElement('p');
-        p.textContent = trimmed;
-        textBox.appendChild(p);
-      });
-
-      modal.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeModal() {
-      modal.classList.remove('open');
-      document.body.style.overflow = '';
-    }
-
-    document.querySelectorAll('.news-card, .city-card, .writer-card, .slide, .side-item').forEach(el => {
-      el.addEventListener('click', () => openModalFromEl(el));
-    });
-
-    modal.addEventListener('click', closeModal);
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
-    });
-  </script>
-</body>
-</html>
+      const imgEl = el.query
