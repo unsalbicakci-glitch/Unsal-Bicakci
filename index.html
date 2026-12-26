@@ -12,6 +12,8 @@
       --muted: #5e5a52;
       --line: #d8d1c5;
       --accent: #7a2e1d;
+      --accent-soft: #f2e5e1;
+      --teal: #1d5b5e;
     }
 
     * { box-sizing: border-box; }
@@ -25,9 +27,9 @@
     }
 
     .wrap {
-      max-width: 960px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 28px 20px 56px;
+      padding: 20px 18px 60px;
     }
 
     .topbar {
@@ -40,12 +42,12 @@
       color: var(--muted);
       border-top: 2px solid var(--ink);
       border-bottom: 1px solid var(--line);
-      padding: 10px 0;
+      padding: 8px 0;
     }
 
     header {
       text-align: center;
-      padding: 28px 0 22px;
+      padding: 24px 0 18px;
       border-bottom: 3px double var(--ink);
     }
 
@@ -55,43 +57,74 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(32px, 6vw, 52px);
+      font-size: clamp(30px, 5.5vw, 50px);
       letter-spacing: -0.02em;
     }
 
     .subtitle {
-      margin: 8px 0 0;
+      margin: 6px 0 0;
       color: var(--muted);
       font-style: italic;
     }
 
-    nav {
+    /* Tıklanabilir Menü */
+    nav.main-nav {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 18px;
-      padding: 12px 0;
+      gap: 8px;
+      padding: 14px 0;
       border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      background: rgba(246, 243, 236, 0.96);
+      backdrop-filter: blur(4px);
+      z-index: 10;
+    }
+
+    .nav-btn {
       font-family: system-ui, -apple-system, sans-serif;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    main {
-      margin-top: 28px;
-      display: grid;
-      gap: 24px;
-    }
-
-    .lead {
-      background: var(--paper);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 16px;
       border: 1px solid var(--line);
-      padding: 28px;
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .nav-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Sayfa Bölümleri */
+    .section-page {
+      display: none;
+      margin-top: 26px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .section-page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .tag {
@@ -102,51 +135,139 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    h2 {
-      margin: 0 0 12px;
-      font-size: clamp(24px, 4vw, 34px);
-      line-height: 1.2;
+    .lead, .card, .editorial, .era-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 24px;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 20px;
+      margin-top: 20px;
     }
 
-    article.card {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      padding: 22px;
-    }
-
-    article.card h3 {
-      margin: 0 0 10px;
+    .card h3 {
+      margin: 0 0 8px;
       font-size: 20px;
       line-height: 1.3;
     }
 
-    .editorial {
+    /* Bilim Kart Görselleri */
+    .sci-art {
+      width: 100%;
+      height: 170px;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .read-more {
+      margin-top: 12px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--teal);
+      background: none;
+      border: 1px solid var(--teal);
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .read-more:hover {
+      background: var(--teal);
+      color: #fff;
+    }
+
+    .detail-text {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+      font-size: 15px;
+      color: #333;
+    }
+
+    .detail-text.open {
+      display: block;
+    }
+
+    /* Tarih Çağ Seçicisi */
+    .era-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .era-btn {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 16px;
       background: var(--paper);
+      border: 2px solid var(--line);
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .era-btn.active {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .era-content {
+      display: none;
+    }
+
+    .era-content.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .timeline-list {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0 0;
+      border-left: 3px solid var(--accent);
+      padding-left: 18px;
+    }
+
+    .timeline-list li {
+      margin-bottom: 14px;
+    }
+
+    .timeline-year {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 14px;
+    }
+
+    .editorial {
+      margin-top: 20px;
       border-left: 4px solid var(--accent);
-      border-top: 1px solid var(--line);
-      border-right: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      padding: 24px 28px;
     }
 
     .byline {
-      margin-top: 12px;
+      margin-top: 10px;
       font-family: system-ui, -apple-system, sans-serif;
       font-size: 13px;
       color: var(--muted);
     }
 
     footer {
-      margin-top: 36px;
+      margin-top: 40px;
       padding-top: 18px;
       border-top: 1px solid var(--line);
       font-family: system-ui, -apple-system, sans-serif;
@@ -163,39 +284,320 @@
   <div class="wrap">
     <div class="topbar">
       <span>Sayı: 01</span>
-      <span>Genel Kültür</span>
+      <span>Genel Kültür Portalı</span>
       <span>Ünsal Bıçakçı A.Ş.</span>
     </div>
 
     <header>
-      <div class="kicker">Dijital Gazete</div>
+      <div class="kicker">Dijital Gazete &amp; Kültür Arşivi</div>
       <h1>Ünsal Bıçakçı A.Ş.</h1>
-      <p class="subtitle">Tarih, edebiyat, bilim ve gündelik hayatın arka planı</p>
+      <p class="subtitle">Bilim, tarih, edebiyat ve sanatın etkileşimli adresi</p>
     </header>
 
-    <nav aria-label="Bölümler">
-      <span>Tarih</span>
-      <span>Edebiyat</span>
-      <span>Bilim</span>
-      <span>Sanat</span>
-      <span>Gündelik Hayat</span>
+    <nav class="main-nav" aria-label="Ana Bölümler">
+      <button class="nav-btn active" onclick="openSection('anasayfa', this)">Ana Sayfa</button>
+      <button class="nav-btn" onclick="openSection('bilim', this)">Bilim</button>
+      <button class="nav-btn" onclick="openSection('tarih', this)">Tarih</button>
+      <button class="nav-btn" onclick="openSection('edebiyat', this)">Edebiyat</button>
+      <button class="nav-btn" onclick="openSection('sanat', this)">Sanat</button>
+      <button class="nav-btn" onclick="openSection('kunye', this)">Künye &amp; Ekip</button>
     </nav>
 
-    <main>
-      <section class="lead">
+    <!-- ANA SAYFA -->
+    <section id="anasayfa" class="section-page active">
+      <div class="lead">
         <span class="tag">Manşet • Şehir ve Hafıza</span>
         <h2>Şehirlerin Hafızası: Sokak İsimleri Bize Ne Anlatır?</h2>
         <p>
           Bir kentin haritası yalnızca ulaşım hatlarından oluşmaz; sokak tabelaları, eski mahalle
           sınırları ve meydan adları o şehrin hangi dönemlerden geçtiğini sessizce kaydeder.
-          Zamanla değişen isimler bazen unutulan bir zanaatı, bazen de kuşaklar arası bir
-          bellek kopuşunu ele verir.
+          Üst menüden <strong>Bilim</strong> bölümüne girip görsellerle anlatılan konuları
+          inceleyebilir veya <strong>Tarih</strong> sekmesinde İlk Çağ'dan günümüze uzanan
+          zaman çizelgesinde gezinebilirsiniz.
         </p>
-      </section>
+      </div>
 
-      <section class="grid">
+      <div class="grid">
         <article class="card">
-          <span class="tag">Edebiyat &amp; Dil</span>
-          <h3>Günlük Konuşmadan Edebiyata: Kaybolmaya Yüz Tutmuş 5 Türkçe İfade</h3>
-          <p>
-            Hızlı mesajlaşma dili incelikli deyimleri
+          <span class="tag">Hızlı Geçiş • Bilim</span>
+          <h3>Görsellerle Bilim Dosyası</h3>
+          <p>Uzaydan DNA'ya, enerjiden büyük keşiflere kadar temel konuları çizimler eşliğinde keşfedin.</p>
+          <button class="read-more" onclick="document.querySelector('[onclick*=bilim]').click()">Bilim Bölümüne Git →</button>
+        </article>
+        <article class="card">
+          <span class="tag">Hızlı Geçiş • Tarih</span>
+          <h3>İlk Çağ'dan Günümüze Tarih</h3>
+          <p>Yazının icadından dijital çağa insanlığın dönüm noktalarını çağ çağ inceleyin.</p>
+          <button class="read-more" onclick="document.querySelector('[onclick*=tarih]').click()">Tarih Bölümüne Git →</button>
+        </article>
+      </div>
+
+      <div class="editorial">
+        <span class="tag">Başyazı</span>
+        <h2>Bilgi Çok, Dikkat Az: Dijital Çağda Genel Kültür Neden Yeniden Değerli?</h2>
+        <p>
+          Her gün yüzlerce başlığa maruz kalmak bizi daha bilgili değil, çoğu zaman daha yorgun
+          kılıyor. Genel kültürün asıl gücü ansiklopedik ezberde değil; farklı alanlar arasında
+          bağ kurabilme ve acele etmeden düşünme alışkanlığında saklı.
+        </p>
+        <div class="byline">Kerem Demir — CEO &amp; Genel Yayın Yönetmeni</div>
+      </div>
+    </section>
+
+    <!-- BİLİM BÖLÜMÜ (GÖRSELLİ) -->
+    <section id="bilim" class="section-page">
+      <div class="lead">
+        <span class="tag">Görsellerle Bilim</span>
+        <h2>Dünyayı ve Evreni Anlamanın 3 Temel Başlığı</h2>
+        <p>Her kartın altındaki <strong>Detayı Oku</strong> butonuna tıklayarak konunun arka planını açabilirsiniz.</p>
+      </div>
+
+      <div class="grid">
+        <!-- Kart 1: Uzay -->
+        <article class="card">
+          <div class="sci-art" style="background: linear-gradient(135deg, #0f172a, #1e3a8a);">
+            <svg viewBox="0 0 240 140" width="220" height="130" aria-label="Güneş sistemi ve yörüngeler">
+              <circle cx="30" cy="25" r="1.5" fill="#fff"/>
+              <circle cx="200" cy="20" r="2" fill="#fde047"/>
+              <circle cx="190" cy="110" r="1.5" fill="#fff"/>
+              <circle cx="60" cy="115" r="1" fill="#fff"/>
+              <ellipse cx="120" cy="70" rx="90" ry="32" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>
+              <ellipse cx="120" cy="70" rx="56" ry="20" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.2"/>
+              <circle cx="120" cy="70" r="18" fill="#f59e0b"/>
+              <circle cx="176" cy="70" r="6" fill="#38bdf8"/>
+              <circle cx="48" cy="54" r="9" fill="#d97706"/>
+              <ellipse cx="48" cy="54" rx="16" ry="4" fill="none" stroke="#fde68a" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <span class="tag">Astronomi</span>
+          <h3>Evren ve Yörüngelerin Dansı</h3>
+          <p>Gezegenler kütleçekim yasaları sayesinde milyarlarca yıldır düzenli yörüngelerde hareket eder.</p>
+          <button class="read-more" onclick="toggleDetail(this)">Detayı Oku</button>
+          <div class="detail-text">
+            Güneş sistemindeki tüm gezegenler, Güneş'in yarattığı kütleçekim kuyusu içinde eliptik
+            yörüngelerde döner. Işığın Güneş'ten Dünya'ya ulaşması yaklaşık <strong>8 dakika 20 saniye</strong> sürer;
+            bu yüzden gökyüzüne baktığımızda aslında hep geçmişi görürüz.
+          </div>
+        </article>
+
+        <!-- Kart 2: Biyoloji / DNA -->
+        <article class="card">
+          <div class="sci-art" style="background: linear-gradient(135deg, #064e3b, #0f766e);">
+            <svg viewBox="0 0 240 140" width="220" height="130" aria-label="DNA çift sarmal illüstrasyonu">
+              <path d="M40,40 Q80,10 120,70 T200,100" fill="none" stroke="#5eead4" stroke-width="4"/>
+              <path d="M40,100 Q80,130 120,70 T200,40" fill="none" stroke="#fde047" stroke-width="4"/>
+              <line x1="60" y1="38" x2="60" y2="102" stroke="#fff" stroke-width="2" opacity="0.8"/>
+              <line x1="85" y1="32" x2="85" y2="108" stroke="#fff" stroke-width="2" opacity="0.8"/>
+              <line x1="155" y1="32" x2="155" y2="108" stroke="#fff" stroke-width="2" opacity="0.8"/>
+              <line x1="180" y1="42" x2="180" y2="98" stroke="#fff" stroke-width="2" opacity="0.8"/>
+              <circle cx="120" cy="70" r="6" fill="#fff"/>
+            </svg>
+          </div>
+          <span class="tag">Biyoloji</span>
+          <h3>Yaşamın Kodu: DNA Çift Sarmalı</h3>
+          <p>Hücrelerimizin içindeki bu mikroskobik molekül, canlılığın tüm yapı planını taşır.</p>
+          <button class="read-more" onclick="toggleDetail(this)">Detayı Oku</button>
+          <div class="detail-text">
+            DNA, yalnızca dört temel harfin (<strong>A, T, G, C</strong>) farklı dizilimleriyle
+            göz rengimizden hücresel onarıma kadar milyarlarca bilgiyi saklar. Tek bir hücredeki DNA
+            açılıp uç uca eklense yaklaşık 2 metre uzunluğa ulaşır.
+          </div>
+        </article>
+
+        <!-- Kart 3: Fizik / Atom -->
+        <article class="card">
+          <div class="sci-art" style="background: linear-gradient(135deg, #4c1d95, #7e22ce);">
+            <svg viewBox="0 0 240 140" width="220" height="130" aria-label="Atom modeli çizimi">
+              <ellipse cx="120" cy="70" rx="68" ry="22" fill="none" stroke="#e9d5ff" stroke-width="2" transform="rotate(0 120 70)"/>
+              <ellipse cx="120" cy="70" rx="68" ry="22" fill="none" stroke="#e9d5ff" stroke-width="2" transform="rotate(60 120 70)"/>
+              <ellipse cx="120" cy="70" rx="68" ry="22" fill="none" stroke="#e9d5ff" stroke-width="2" transform="rotate(-60 120 70)"/>
+              <circle cx="120" cy="70" r="10" fill="#fbbf24"/>
+              <circle cx="188" cy="70" r="4" fill="#38bdf8"/>
+              <circle cx="86" cy="11" r="4" fill="#38bdf8"/>
+              <circle cx="154" cy="129" r="4" fill="#38bdf8"/>
+            </svg>
+          </div>
+          <span class="tag">Fizik</span>
+          <h3>Atom ve Maddenin Özü</h3>
+          <p>Gördüğümüz her katı, sıvı ve gaz aslında neredeyse tamamen boşluktan oluşan atomlardan meydana gelir.</p>
+          <button class="read-more" onclick="toggleDetail(this)">Detayı Oku</button>
+          <div class="detail-text">
+            Atomun merkezinde proton ve nötronlardan oluşan çok yoğun bir çekirdek vardır; çevresinde
+            ise elektron bulutu bulunur. Elektrik, kimyasal tepkimeler ve ışık yayılımı büyük ölçüde
+            bu elektronların enerji düzeyleri arasındaki geçişlerinden doğar.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TARİH BÖLÜMÜ (İLK ÇAĞ'DAN GÜNÜMÜZE) -->
+    <section id="tarih" class="section-page">
+      <div class="lead">
+        <span class="tag">İnsanlık Tarihi • Zaman Çizelgesi</span>
+        <h2>İlk Çağ'dan Günümüze Tarih</h2>
+        <p>Aşağıdaki çağ butonlarına tıklayarak her dönemin belirleyici olaylarını inceleyebilirsiniz.</p>
+      </div>
+
+      <div class="era-tabs">
+        <button class="era-btn active" onclick="openEra('ilkcag', this)">İlk Çağ (MÖ 3500 – MS 375)</button>
+        <button class="era-btn" onclick="openEra('ortacag', this)">Orta Çağ (375 – 1453)</button>
+        <button class="era-btn" onclick="openEra('yenicag', this)">Yeni Çağ (1453 – 1789)</button>
+        <button class="era-btn" onclick="openEra('yakincag', this)">Yakın Çağ &amp; Günümüz (1789 – …)</button>
+      </div>
+
+      <div class="era-box">
+        <div id="ilkcag" class="era-content active">
+          <span class="tag">Yazının İcadından Kavimler Göçü'ne</span>
+          <h3>İlk Çağ</h3>
+          <p>İnsanlığın tarım toplumundan kent devletlerine ve büyük imparatorluklara geçtiği, hukukun, felsefenin ve bilimin temellerinin atıldığı dönem.</p>
+          <ul class="timeline-list">
+            <li><span class="timeline-year">MÖ ~3200:</span> Sümerler tarafından çivi yazısının icadı; tarih öncesi devirlerin kapanıp tarihi çağların başlaması.</li>
+            <li><span class="timeline-year">MÖ ~1750:</span> Babil Kralı Hammurabi'nin bilinen en kapsamlı yazılı hukuk kurallarını ilan etmesi.</li>
+            <li><span class="timeline-year">MÖ 6.–4. yy:</span> Antik Yunan'da felsefe, demokrasi ve doğa bilimlerinin yükselişi; İskenderiye Kütüphanesi'nin kurulması.</li>
+            <li><span class="timeline-year">MÖ 1. yy – MS 4. yy:</span> Roma İmparatorluğu'nun Akdeniz havzasında hukuk, yol ağı ve şehirleşme mirası bırakması.</li>
+          </ul>
+        </div>
+
+        <div id="ortacag" class="era-content">
+          <span class="tag">Kavimler Göçü'nden İstanbul'un Fethi'ne</span>
+          <h3>Orta Çağ</h3>
+          <p>Avrupa'da feodal düzenin sürdüğü, İslam dünyasında ise bilim, tıp ve astronominin altın çağını yaşadığı dinamik bir dönem.</p>
+          <ul class="timeline-list">
+            <li><span class="timeline-year">375:</span> Kavimler Göçü ile Avrupa'nın siyasi haritasının değişmesi ve Batı Roma'nın zayıflaması.</li>
+            <li><span class="timeline-year">8.–13. yy:</span> Bağdat'taki Beytü'l-Hikme'de çeviri ve bilim hareketi; Harezmi, İbn Sina ve Biruni gibi bilginlerin eserleri.</li>
+            <li><span class="timeline-year">1071:</span> Malazgirt Savaşı ile Anadolu'nun kapılarının Türkler'e açılması.</li>
+            <li><span class="timeline-year">1215:</span> İngiltere'de Magna Carta'nın imzalanarak kralın yetkilerinin ilk kez yazılı olarak sınırlandırılması.</li>
+          </ul>
+        </div>
+
+        <div id="yenicag" class="era-content">
+          <span class="tag">İstanbul'un Fethi'nden Fransız İhtilali'ne</span>
+          <h3>Yeni Çağ</h3>
+          <p>Keşifler, matbaa, Rönesans ve bilimsel devrimle dünyanın birbirine bağlandığı, modern düşüncenin şekillendiği çağ.</p>
+          <ul class="timeline-list">
+            <li><span class="timeline-year">1453:</span> İstanbul'un fethi; Osmanlı İmparatorluğu'nun küresel bir güç haline gelmesi ve Doğu Roma'nın sona ermesi.</li>
+            <li><span class="timeline-year">15. yy ortası:</span> Gutenberg'in hareketli harfli matbaayı yaygınlaştırmasıyla bilginin hızla çoğalması.</li>
+            <li><span class="timeline-year">1492:</span> Coğrafi Keşifler'in hız kazanması ve ticaret yollarının okyanuslara kayması.</li>
+            <li><span class="timeline-year">16.–17. yy:</span> Kopernik, Galileo ve Newton ile modern bilim ve deney yönteminin doğuşu.</li>
+          </ul>
+        </div>
+
+        <div id="yakincag" class="era-content">
+          <span class="tag">Fransız İhtilali'nden Dijital Çağa</span>
+          <h3>Yakın Çağ &amp; Günümüz</h3>
+          <p>İnsan hakları, sanayi devrimleri, ulus devletlerin yükselişi ve internetten yapay zekâya uzanan hızlı dönüşüm dönemi.</p>
+          <ul class="timeline-list">
+            <li><span class="timeline-year">1789:</span> Fransız İhtilali ile eşitlik, özgürlük ve milliyetçilik fikirlerinin dünyaya yayılması.</li>
+            <li><span class="timeline-year">19. yy:</span> Buhar gücü, elektrik ve demiryolları ile Sanayi Devrimi'nin gündelik hayatı kökten değiştirmesi.</li>
+            <li><span class="timeline-year">1923:</span> Türkiye Cumhuriyeti'nin ilanı ve köklü toplumsal/eğitimsel reformlar.</li>
+            <li><span class="timeline-year">20. yy sonu – Günümüz:</span> Bilgisayar, internet, uzay araştırmaları ve yapay zekâ ile bilgi çağının yerleşmesi.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDEBİYAT -->
+    <section id="edebiyat" class="section-page">
+      <div class="lead">
+        <span class="tag">Edebiyat &amp; Dil</span>
+        <h2>Günlük Konuşmadan Edebiyata: Kaybolmaya Yüz Tutmuş İfadeler</h2>
+        <p>
+          Hızlı mesajlaşma dili incelikli deyimleri törpülerken, eski anlatılarda yaşayan
+          ifadeler tek bir cümleyle duygu durumunu ve toplumsal görgüyü aktarır.
+        </p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3>“Kulağına küpe olmak”</h3>
+          <p>Yaşanan bir tecrübeyi unutmamak ve sonraki kararlarda ders olarak hatırlamak.</p>
+        </article>
+        <article class="card">
+          <h3>“Gönlü gani”</h3>
+          <p>Elindekini paylaşmaktan çekinmeyen, cömert ve içten insanları tanımlamak için kullanılır.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SANAT -->
+    <section id="sanat" class="section-page">
+      <div class="lead">
+        <span class="tag">Sanat &amp; Mimari</span>
+        <h2>Müzeleri Gezerken Zamanı Doğru Okumak</h2>
+        <p>
+          Eserin önüne geçmeden önce ışığa, malzemenin kaynağına ve sergilendiği dönemin
+          gündelik ihtiyaçlarına bakmak ziyareti ezberden çıkarır.
+        </p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3>1. Işığa Bakın</h3>
+          <p>Ressam veya mimar ışığı hangi yönden alarak duyguyu ve derinliği kurgulamış?</p>
+        </article>
+        <article class="card">
+          <h3>2. Malzemeyi Okuyun</h3>
+          <p>Kullanılan taş, boya veya kumaş o dönemin ticaret yolları hakkında ipucu verir.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- KÜNYE & EKİP -->
+    <section id="kunye" class="section-page">
+      <div class="lead">
+        <span class="tag">Yayın Künyesi</span>
+        <h2>Ünsal Bıçakçı A.Ş. — AI Genel Kültür Ekibi</h2>
+        <p>Bu dijital gazete, genel kültür odaklı ve düzenli içerik üretimi için kurulan 4 kişilik ekip tarafından yönetilir.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <span class="tag">CEO &amp; Genel Yayın Yönetmeni</span>
+          <h3>Kerem Demir</h3>
+          <p>Yayın stratejisi, başyazılar, içerik onayı ve ekip koordinasyonu.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Haber Yazarı &amp; Kıdemli Editör</span>
+          <h3>Elif Kaya</h3>
+          <p>Bilim, tarih, edebiyat ve sanat dosyalarının araştırılması ve redaksiyonu.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Tasarım &amp; Kod Uzmanı</span>
+          <h3>Emre Arslan</h3>
+          <p>Web arayüzü, görsel kartlar, etkileşimli bölümler ve mobil uyum.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Yayın &amp; Dağıtım Koordinatörü</span>
+          <h3>Zeynep Şahin</h3>
+          <p><code>unsalbicakci.com</code> alan adı geçişi, DNS/HTTPS kontrolleri ve yayın takvimi.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <span>Ünsal Bıçakçı A.Ş. • Genel Kültür Dijital Gazetesi</span>
+      <span>Hedef Yayın: unsalbicakci.com</span>
+    </footer>
+  </div>
+
+  <script>
+    function openSection(id, btn) {
+      document.querySelectorAll('.section-page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (btn) btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openEra(id, btn) {
+      document.querySelectorAll('.era-content').forEach(e => e.classList.remove('active'));
+      document.querySelectorAll('.era-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    function toggleDetail(btn) {
+      const box = btn.nextElementSibling;
+      const isOpen = box.classList.toggle('open');
+      btn.textContent = isOpen ? 'Kapat' : 'Detayı Oku';
+    }
+  </script>
+</body>
+</html>
