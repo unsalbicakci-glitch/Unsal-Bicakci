@@ -110,4 +110,872 @@
     }
 
     .cat-btn {
-      background
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 11px 14px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .cat-btn:hover, .cat-btn.active { background: rgba(0,0,0,0.22); }
+
+    /* 4. Ana Manşet + Sağ Kolon */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 2.1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+
+    .slider-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .slide { display: none; position: relative; cursor: pointer; }
+    .slide.active { display: block; }
+
+    .slide img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      display: block;
+      background: #1f2937;
+    }
+    @media (max-width: 600px) { .slide img { height: 240px; } }
+
+    .slide-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.88) 45%);
+      color: #fff;
+      padding: 40px 18px 16px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 3px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .slide-caption h2 {
+      margin: 0;
+      font-size: clamp(18px, 2.8vw, 28px);
+      line-height: 1.2;
+    }
+
+    .slider-nums {
+      display: flex;
+      background: var(--dark);
+    }
+    .num-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      border-right: 1px solid rgba(255,255,255,0.12);
+      color: #cbd5e1;
+      font-weight: 800;
+      padding: 9px 0;
+      cursor: pointer;
+    }
+    .num-btn.active { background: var(--red); color: #fff; }
+
+    /* Sağ Kolon: Öne Çıkanlar */
+    .side-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 14px;
+    }
+    .side-title {
+      font-size: 14px;
+      font-weight: 800;
+      border-bottom: 2px solid var(--red);
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .side-item {
+      display: flex;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .side-item:hover span { color: var(--red); }
+    .side-item:last-child { border-bottom: none; }
+    .side-item img {
+      width: 78px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 4px;
+      flex-shrink: 0;
+      background: #e5e7eb;
+    }
+
+    /* 5. Kategori Başlık & Filtreler */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 26px 0 12px;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 6px;
+    }
+    .sec-head h3 { margin: 0; font-size: 18px; font-weight: 800; text-transform: uppercase; }
+
+    .topic-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .topic-btn, .city-btn {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .topic-btn:hover, .city-btn:hover { border-color: var(--dark); }
+    .topic-btn.active, .city-btn.active {
+      background: var(--dark);
+      color: #fff;
+      border-color: var(--dark);
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .news-card, .city-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .news-card:hover, .city-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    }
+    .news-card img, .city-card img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      background: #e5e7eb;
+    }
+    .news-body { padding: 12px; flex: 1; }
+    .cat-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--red);
+      text-transform: uppercase;
+    }
+    .city-badge {
+      display: inline-block;
+      background: var(--dark);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      margin-right: 6px;
+    }
+    .news-body h4 {
+      margin: 5px 0 6px;
+      font-size: 16px;
+      line-height: 1.3;
+    }
+    .news-body p { margin: 0; font-size: 13px; color: var(--muted); }
+    .read-hint {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    /* Köşe Yazarları (Gerçek Fotoğraflı) */
+    .writers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+    }
+    .writer-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--red);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .writer-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    }
+    .writer-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      background: #e5e7eb;
+    }
+    .writer-body { padding: 13px; flex: 1; }
+    .writer-name { font-weight: 800; font-size: 13px; color: var(--red); }
+    .writer-role { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+    .writer-card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.3; }
+
+    .hidden { display: none !important; }
+
+    /* Haber Okuma Penceresi (Modal) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-panel {
+      background: var(--paper);
+      border-radius: 8px;
+      max-width: 740px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      border-top: 4px solid var(--red);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      background: var(--paper);
+      z-index: 2;
+    }
+
+    .modal-close {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .modal-close:hover { background: var(--red); color: #fff; border-color: var(--red); }
+
+    .modal-body { padding: 18px 20px 26px; }
+    .modal-img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      background: #e5e7eb;
+    }
+    .modal-title { margin: 6px 0 8px; font-size: clamp(20px, 3vw, 28px); line-height: 1.25; }
+    .modal-meta { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+    .modal-text p { margin: 0 0 12px; font-size: 15px; color: #1f2937; line-height: 1.7; }
+
+    footer {
+      margin-top: 32px;
+      background: var(--dark);
+      color: #cbd5e1;
+      padding: 18px 20px;
+      font-size: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Kayan Son Dakika -->
+  <div class="ticker">
+    <span class="ticker-badge">SON DAKİKA</span>
+    <div class="ticker-track">
+      <div class="ticker-move">
+        <span>İstanbul, Ankara, İzmir, Antalya, Gaziantep ve Trabzon'dan yurt gündemi eklendi</span>
+        <span style="margin:0 22px;opacity:.5;">•</span>
+        <span>Hakan Aydın'ın gerçek fotoğraflı Gündem, Ekonomi, ABD–Türkiye ve Orta Doğu yazıları yayında</span>
+        <span style="margin:0 22px;opacity:.5;">•</span>
+        <span>Ünsal Bıçakçı Haber yeni portal düzeniyle yayında: unsalbicakci.com</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- Üst Başlık -->
+    <header>
+      <div class="logo">ÜNSAL BIÇAKÇI <span>HABER</span></div>
+      <div class="header-meta">
+        <span><strong>26 Aralık 2026</strong> • Ankara</span>
+        <span>Yayın: <strong>unsalbicakci.com</strong></span>
+      </div>
+    </header>
+
+    <!-- Menü -->
+    <nav class="cat-nav" aria-label="Haber Kategorileri">
+      <button class="cat-btn active" onclick="filterNews('tumu', this)">Ana Sayfa</button>
+      <button class="cat-btn" onclick="filterNews('iller', this)">İllerden</button>
+      <button class="cat-btn" onclick="filterNews('gundem', this)">Gündem</button>
+      <button class="cat-btn" onclick="filterNews('ekonomi', this)">Ekonomi</button>
+      <button class="cat-btn" onclick="filterNews('spor', this)">Spor</button>
+      <button class="cat-btn" onclick="filterNews('teknoloji', this)">Teknoloji</button>
+      <button class="cat-btn" onclick="filterNews('dunya', this)">Dünya</button>
+      <button class="cat-btn" onclick="filterNews('yasam', this)">Yaşam</button>
+      <button class="cat-btn" onclick="filterNews('kose', this)">Köşe Yazıları</button>
+    </nav>
+
+    <!-- Manşet Slider + Sağ Liste -->
+    <section class="hero-grid" id="hero-area">
+      <div class="slider-box">
+        <div class="slide active"
+          data-cat="Manşet"
+          data-title="Şehirlerin Yeni Dönemi: Ulaşım ve Mahalle Kültürü Yeniden Şekilleniyor"
+          data-meta="Elif Kaya • 26 Aralık 2026 • Gündem Masası"
+          data-img="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Istanbul_skyline_at_dusk.jpg/1280px-Istanbul_skyline_at_dusk.jpg"
+          data-body="Büyükşehirlerde ulaşım yatırımları ile mahalle dokusunun korunması arasındaki denge yeniden tartışılıyor. Uzmanlara göre yeni hatlar açılırken esnaf ve yaya koridorlarının planlamaya en baştan dahil edilmesi gerekiyor.||Dijital haritalar ve kamuya açık veri panelleri sayesinde vatandaşlar artık yalnızca varış süresini değil, güzergâh üzerindeki sosyal alanları da karşılaştırabiliyor.">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Istanbul_skyline_at_dusk.jpg/1280px-Istanbul_skyline_at_dusk.jpg" alt="İstanbul kent silüeti" />
+          <div class="slide-caption">
+            <span class="badge">MANŞET</span>
+            <h2>Şehirlerin Yeni Dönemi: Ulaşım ve Mahalle Kültürü Yeniden Şekilleniyor</h2>
+          </div>
+        </div>
+        <div class="slide"
+          data-cat="Başkent • Ankara"
+          data-title="Ankara'da Ulaşım ve Kentsel Dönüşüm Başlıkları Masada"
+          data-meta="Yurt Haberleri • 26 Aralık 2026"
+          data-img="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Anitkabir_Ankara_Turkey.jpg/1280px-Anitkabir_Ankara_Turkey.jpg"
+          data-body="Başkentte yeni raylı sistem bağlantıları ve altyapı yenileme çalışmaları hız kazandı. Yetkililer özellikle yoğun saatlerde aktarma sürelerini düşürmeye odaklanıyor.||Yeni düzenlemelerle birlikte tarihi merkez çevresindeki yaya koridorlarının genişletilmesi hedefleniyor.">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Anitkabir_Ankara_Turkey.jpg/1280px-Anitkabir_Ankara_Turkey.jpg" alt="Ankara görünümü" />
+          <div class="slide-caption">
+            <span class="badge" style="background:var(--blue);">İLLERDEN • ANKARA</span>
+            <h2>Ankara'da Ulaşım ve Kentsel Dönüşüm Başlıkları Masada</h2>
+          </div>
+        </div>
+        <div class="slide"
+          data-cat="Teknoloji & Bilim"
+          data-title="Uzay Gözlemlerinde Yeni Aşama: Derin Uzay Verileri Hızlanıyor"
+          data-meta="Bilim Masası • 26 Aralık 2026"
+          data-img="https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Crab_Nebula.jpg/1280px-Crab_Nebula.jpg"
+          data-body="Yeni nesil teleskoplar ve otomatik veri işleme boru hatları, bulutsu ve yıldız oluşum bölgelerindeki değişimleri çok daha kısa aralıklarla kayıt altına alıyor.">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Crab_Nebula.jpg/1280px-Crab_Nebula.jpg" alt="Derin uzay" />
+          <div class="slide-caption">
+            <span class="badge" style="background:#047857;">TEKNOLOJİ &amp; BİLİM</span>
+            <h2>Uzay Gözlemlerinde Yeni Aşama: Derin Uzay Verileri Hızlanıyor</h2>
+          </div>
+        </div>
+        <div class="slider-nums">
+          <button class="num-btn active" onclick="showSlide(0, this)">1</button>
+          <button class="num-btn" onclick="showSlide(1, this)">2</button>
+          <button class="num-btn" onclick="showSlide(2, this)">3</button>
+        </div>
+      </div>
+
+      <aside class="side-box">
+        <div class="side-title">Öne Çıkanlar</div>
+        <div class="side-item"
+          data-cat="İstanbul"
+          data-title="İstanbul'da Boğaz ve deniz ulaşımında kış tarifesi düzenlemesi"
+          data-meta="Yurt Haberleri • 26 Aralık 2026"
+          data-img="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Istanbul_skyline_at_dusk.jpg/640px-Istanbul_skyline_at_dusk.jpg"
+          data-body="Kış mevsimi şartlarıyla birlikte vapur ve motor hatlarında sefer saatleri yeniden planlandı; yoğun iskelelerde ek sefer seçeneği devreye alındı.">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Istanbul_skyline_at_dusk.jpg/320px-Istanbul_skyline_at_dusk.jpg" alt="İstanbul" />
+          <span>İstanbul'da deniz ulaşımında kış tarifesi düzenlemesi</span>
+        </div>
+        <div class="side-item"
+          data-cat="İzmir"
+          data-title="İzmir Körfezi ve kıyı düzenlemesinde yeni etap"
+          data-meta="Yurt Haberleri • 26 Aralık 2026"
+          data-img="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Izmir_Clock_Tower.jpg/640px-Izmir_Clock_Tower.jpg"
+          data-body="Kıyı şeridinde bisiklet yolları, yürüyüş alanları ve taşkın önleme altyapısı tek proje takviminde birleştiriliyor.">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Izmir_Clock_Tower.jpg/320px-Izmir_Clock_Tower.jpg" alt="İzmir" />
+          <span>İzmir Körfezi ve kıyı düzenlemesinde yeni etap</span>
+        </div>
+        <div class="side-item"
+          data-cat="Ekonomi"
+          data-title="Hakan Aydın: 2027'ye girerken üretim ve enerji dengesi"
+          data-meta="Hakan Aydın • 26 Aralık 2026"
+          data-img="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Stylised_atom_with_three_Bohr_model_orbits_and_stylised_nucleus.svg/800px-Stylised_atom_with_three_Bohr_model_orbits_and_stylised_nucleus.svg.png"
+          data-body="Türkiye ekonomisinin geleceği yalnızca kısa vadeli fiyat hareketleriyle değil, verimlilik artışı ve enerji faturasının kompozisyonuyla ölçülecek.">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Stylised_atom_with_three_Bohr_model_orbits_and_stylised_nucleus.svg/320px-Stylised_atom_with_three_Bohr_model_orbits_and_stylised_nucleus.svg.png" alt="Ekonomi" />
+          <span>Hakan Aydın: 2027'ye girerken üretim ve enerji dengesi</span>
+        </div>
+        <div class="side-item"
+          data-cat="Antalya"
+          data-title="Antalya'da turizm sezonu dışı kültür ve spor rotaları"
+          data-meta="Yurt Haberleri • 26 Aralık 2026"
+          data-img="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Kaleici_Antalya.jpg/640px-Kaleici_Antalya.jpg"
+          data-body="Kaleiçi ve antik kent bağlantılı yürüyüş rotaları, kış aylarında bölge esnafına ve iç turizme canlılık kazandırıyor.">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Kaleici_Antalya.jpg/320px-Kaleici_Antalya.jpg" alt="Antalya" />
+          <span>Antalya'da kış dönemi kültür ve spor rotaları</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- İLLERDEN HABERLER -->
+    <div class="sec-head" id="iller-head">
+      <h3>İllerden Haberler (Yurt Gündemi)</h3>
+      <div class="topic-filters" aria-label="İl Filtresi">
+        <button class="city-btn active" onclick="filterCities('hepsi', this)">Tüm İller</button>
+        <button class="city-btn" onclick="filterCities('istanbul', this)">İstanbul</button>
+        <button class="city-btn" onclick="filterCities('ankara', this)">Ankara</button>
+        <button class="city-btn" onclick="filterCities('izmir', this)">İzmir</button>
+        <button class="city-btn" onclick="filterCities('antalya', this)">Antalya</button>
+        <button class="city-btn" onclick="filterCities('gaziantep', this)">Gaziantep</button>
+        <button class="city-btn" onclick="filterCities('trabzon', this)">Trabzon</button>
+      </div>
+    </div>
+
+    <section class="news-grid" id="iller-list">
+      <article class="city-card" data-city="istanbul"
+        data-cat="İllerden • İstanbul"
+        data-title="İstanbul'da Tarihi Yarımada ve Ulaşım Entegrasyonu"
+        data-meta="İstanbul Muhabiri • 26 Aralık 2026"
+        data-body="İstanbul'da raylı sistem ve deniz hatları arasındaki aktarma noktalarında yönlendirme tabelaları ve yaya geçişleri yenileniyor.||Kültür rotalarını kullanan ziyaretçiler için dijital harita desteği tek uygulamada toplandı.">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Istanbul_skyline_at_dusk.jpg/640px-Istanbul_skyline_at_dusk.jpg" alt="İstanbul" loading="lazy" />
+        <div class="news-body">
+          <span class="city-badge">İstanbul</span><span class="cat-tag">Ulaşım</span>
+          <h4>Tarihi Yarımada'da Ulaşım ve Yaya Düzenlemesi</h4>
+          <p>Deniz ve raylı sistem aktarma noktalarında yeni yönlendirmeler devreye alınıyor.</p>
+          <span class="read-hint">Detayı Oku →</span>
+        </div>
+      </article>
+
+      <article class="city-card" data-city="ankara"
+        data-cat="İllerden • Ankara"
+        data-title="Ankara'da Kış Altyapısı ve Başkent Bulvarları Çalışması"
+        data-meta="Ankara Masası • 26 Aralık 2026"
+        data-body="Soğuk hava dalgası öncesinde Başkent'in ana arterlerinde tuzlama, mazgal temizliği ve toplu taşıma bakım ekipleri teyakkuza geçirildi.||Üniversite kampüsleri ile merkez arasındaki otobüs ring seferleri sınav dönemine göre esnetildi.">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Anitkabir_Ankara_Turkey.jpg/640px-Anitkabir_Ankara_Turkey.jpg" alt="Ankara" loading="lazy" />
+        <div class="news-body">
+          <span class="city-badge">Ankara</span><span class="cat-tag">Gündem</span>
+          <h4>Başkent'te Kış Altyapısı ve Ulaşım Önlemleri</h4>
+          <p>Ana arterlerde bakım ve toplu taşıma ekipleri kış takvimine geçti.</p>
+          <span class="read-hint">Detayı Oku →</span>
+        </div>
+      </article>
+
+      <article class="city-card" data-city="izmir"
+        data-cat="İllerden • İzmir"
+        data-title="İzmir'de Kıyı Şeridi ve Altyapı Yenileme Çalışmaları"
+        data-meta="İzmir Muhabiri • 26 Aralık 2026"
+        data-body="Konak ve Alsancak hattında yağmur suyu ayrıştırma çalışmaları sürerken, kıyı parklarında aydınlatma ve yürüyüş yolu yenilemesi tamamlanıyor.">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Izmir_Clock_Tower.jpg/640px-Izmir_Clock_Tower.jpg" alt="İzmir Saat Kulesi" loading="lazy" />
+        <div class="news-body">
+          <span class="city-badge">İzmir</span><span class="cat-tag">Altyapı</span>
+          <h4>İzmir Körfezi Çevresinde Yeni Kıyı ve Altyapı Etabı</h4>
+          <p>Yağmur suyu ayrıştırma hatları ve kıyı yürüyüş yolları yenileniyor.</p>
+          <span class="read-hint">Detayı Oku →</span>
+        </div>
+      </article>
+
+      <article class="city-card" data-city="antalya"
+        data-cat="İllerden • Antalya"
+        data-title="Antalya'da Sera ve Tarımsal İhracat Sezonu Hızlandı"
+        data-meta="Akdeniz Bölge • 26 Aralık 2026"
+        data-body="Kış üretiminde önemli paya sahip Antalya'da üreticiler enerji verimli ısıtma sistemleri ve lojistik soğuk zincir yatırımlarıyla ihracat kapasitesini koruyor.">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Kaleici_Antalya.jpg/640px-Kaleici_Antalya.jpg" alt="Antalya Kaleiçi" loading="lazy" />
+        <div class="news-body">
+          <span class="city-badge">Antalya</span><span class="cat-tag">Tarım &amp; Ekonomi</span>
+          <h4>Antalya'da Kış Üretimi ve İhracat Lojistiği</h4>
+          <p>Örtü altı üretimde verimlilik ve kültür turizmi başlıkları öne çıkıyor.</p>
+          <span class="read-hint">Detayı Oku →</span>
+        </div>
+      </article>
+
+      <article class="city-card" data-city="gaziantep"
+        data-cat="İllerden • Gaziantep"
+        data-title="Gaziantep'te Sanayi ve Gastronomi Rotası Büyüyor"
+        data-meta="Güneydoğu Bölge • 26 Aralık 2026"
+        data-body="Organize sanayi bölgesinde yenilenebilir enerji projeleri yaygınlaşırken, tarihi çarşı çevresinde gastronomi turizmi yıl boyu ziyaretçi çekmeye devam ediyor.">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Gaziantep_Castle.jpg/640px-Gaziantep_Castle.jpg" alt="Gaziantep Kalesi" loading="lazy" />
+        <div class="news-body">
+          <span class="city-badge">Gaziantep</span><span class="cat-tag">Sanayi &amp; Kültür</span>
+          <h4>Gaziantep'te Hem Üretim Hem Gastronomi Atağı</h4>
+          <p>Sanayide güneş enerjisi ve tarihi çarşı çevresinde ziyaretçi yoğunluğu dikkat çekiyor.</p>
+          <span class="read-hint">Detayı Oku →</span>
+        </div>
+      </article>
+
+      <article class="city-card" data-city="trabzon"
+        data-cat="İllerden • Trabzon"
+        data-title="Trabzon'da Doğu Karadeniz Ulaşım ve Yayla Gündemi"
+        data-meta="Karadeniz Bölge • 26 Aralık 2026"
+        data-body="Bölgede kış şartlarına karşı yüksek kesimlerdeki ulaşım hatları açık tutulmaya çalışılırken, şehir merkezinde sahil yolu düzenlemeleri sürüyor.">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Sumela_Monastery_Trabzon.jpg/640px-Sumela_Monastery_Trabzon.jpg" alt="Trabzon Sümela Manastırı" loading="lazy" />
+        <div class="news-body">
+          <span class="city-badge">Trabzon</span><span class="cat-tag">Bölge</span>
+          <h4>Trabzon ve Doğu Karadeniz'de Kış Ulaşım Takvimi</h4>
+          <p>Yüksek kesimlerde karla mücadele ve sahil bandında düzenleme çalışmaları sürüyor.</p>
+          <span class="read-hint">Detayı Oku →</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- GÜNCEL HABERLER -->
+    <div class="sec-head" id="news-head">
+      <h3>Güncel Haberler</h3>
+    </div>
+
+    <section class="news-grid" id="news-list">
+      <article class="news-card" data-cat="gundem"
+        data-title="Kentlerde Yeşil Alan ve Toplu Ulaşım Dengesi"
+        data-meta="Gündem • Elif Kaya • 26 Aralık 2026"
+        data-body="Yeni kentsel planlamalarda yaya öncelikli akslar, bisiklet yolları ve mahalle ölçeğinde yaşam alanları öne çıkıyor.">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Istanbul_skyline_at_dusk.jpg/640px-Istanbul_skyline_at_dusk.jpg" alt="Şehir manzarası" loading="lazy" />
+        <div class="news-body">
+          <span class="cat-tag">Gündem</span>
+          <h4>Kentlerde Yeşil Alan ve Toplu Ulaşım Dengesi</h4>
+          <p>Yeni planlamalarda yaya öncelikli akslar ve mahalle ölçeğinde yaşam alanları öne çıkıyor.</p>
+          <span class="read-hint">Haberi Oku →</span>
+        </div>
+      </article>
+
+      <article class="news-card" data-cat="ekonomi"
+        data-title="Dijital Üretim ve İhracatta Yeni Dönem"
+        data-meta="Ekonomi • Ekonomi Masası • 26 Aralık 2026"
+        data-body="Otomasyon ve veri odaklı tedarik zincirleri, KOBİ'lerden büyük ölçekli fabrikalara kadar maliyet yönetimini yeniden tanımlıyor.">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Stylised_atom_with_three_Bohr_model_orbits_and_stylised_nucleus.svg/640px-Stylised_atom_with_three_Bohr_model_orbits_and_stylised_nucleus.svg.png" alt="Enerji ve sanayi" loading="lazy" />
+        <div class="news-body">
+          <span class="cat-tag">Ekonomi</span>
+          <h4>Dijital Üretim ve İhracatta Yeni Dönem</h4>
+          <p>Otomasyon ve veri odaklı tedarik zincirleri maliyet yönetimini yeniden tanımlıyor.</p>
+          <span class="read-hint">Haberi Oku →</span>
+        </div>
+      </article>
+
+      <article class="news-card" data-cat="teknoloji"
+        data-title="Yapay Zekâ Destekli Bilim Araştırmaları Hız Kazandı"
+        data-meta="Teknoloji • Bilim Masası • 26 Aralık 2026"
+        data-body="Büyük veri setleri artık çok daha kısa sürede analiz edilip sınıflandırılabiliyor.">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Crab_Nebula.jpg/640px-Crab_Nebula.jpg" alt="Uzay teknolojileri" loading="lazy" />
+        <div class="news-body">
+          <span class="cat-tag">Teknoloji</span>
+          <h4>Yapay Zekâ Destekli Bilim Araştırmaları Hız Kazandı</h4>
+          <p>Büyük veri setleri artık çok daha kısa sürede analiz edilip sınıflandırılabiliyor.</p>
+          <span class="read-hint">Haberi Oku →</span>
+        </div>
+      </article>
+
+      <article class="news-card" data-cat="yasam"
+        data-title="Sağlıklı Uyku ve Ekran Süresi Arasındaki Bağlantı"
+        data-meta="Yaşam • Yaşam Servisi • 26 Aralık 2026"
+        data-body="Akşam saatlerinde parlak ekran ışığını azaltmak günlük odaklanmayı doğrudan destekliyor.">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/DNA_double_helix.svg/640px-DNA_double_helix.svg.png" alt="Sağlık ve yaşam" loading="lazy" />
+        <div class="news-body">
+          <span class="cat-tag">Yaşam</span>
+          <h4>Sağlıklı Uyku ve Ekran Süresi Arasındaki Bağlantı</h4>
+          <p>Akşam saatlerinde mavi ışığı azaltmak günlük odaklanmayı doğrudan destekliyor.</p>
+          <span class="read-hint">Haberi Oku →</span>
+        </div>
+      </article>
+
+      <article class="news-card" data-cat="spor"
+        data-title="Hafta Sonu Maç Takvimi ve Derbi Öncesi Notlar"
+        data-meta="Spor • Spor Servisi • 26 Aralık 2026"
+        data-body="Ligde üst sıraları yakından ilgilendiren karşılaşmalarda orta saha presi ve kadro derinliği belirleyici olacak.">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Istanbul_skyline_at_dusk.jpg/640px-Istanbul_skyline_at_dusk.jpg" alt="Spor gündemi" loading="lazy" />
+        <div class="news-body">
+          <span class="cat-tag">Spor</span>
+          <h4>Hafta Sonu Maç Takvimi ve Derbi Öncesi Notlar</h4>
+          <p>Ligde üst sıraları yakından ilgilendiren karşılaşmalarda tüm gözler kritik puanlarda.</p>
+          <span class="read-hint">Haberi Oku →</span>
+        </div>
+      </article>
+
+      <article class="news-card" data-cat="dunya"
+        data-title="Küresel İklim ve Enerji Gündeminde Öne Çıkan Başlıklar"
+        data-meta="Dünya • Dış Haberler • 26 Aralık 2026"
+        data-body="Uluslararası toplantılarda temiz enerji yatırımları ve kıyı kentlerinin uyumu ön planda.">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Crab_Nebula.jpg/640px-Crab_Nebula.jpg" alt="Dünya gündemi" loading="lazy" />
+        <div class="news-body">
+          <span class="cat-tag">Dünya</span>
+          <h4>Küresel İklim ve Enerji Gündeminde Öne Çıkan Başlıklar</h4>
+          <p>Uluslararası toplantılarda temiz enerji yatırımları ve şehir uyumu ön planda.</p>
+          <span class="read-hint">Haberi Oku →</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- KÖŞE YAZILARI (GERÇEK FOTOĞRAFLI) -->
+    <div class="sec-head" id="kose-head">
+      <h3>Köşe Yazıları — Hakan Aydın &amp; Yayın Kurulu</h3>
+      <div class="topic-filters" aria-label="Köşe Yazısı Konuları">
+        <button class="topic-btn active" onclick="filterColumns('hepsi', this)">Tümü</button>
+        <button class="topic-btn" onclick="filterColumns('gundem', this)">Gündem</button>
+        <button class="topic-btn" onclick="filterColumns('ekonomi', this)">Ekonomi &amp; Türkiye</button>
+        <button class="topic-btn" onclick="filterColumns('abd', this)">ABD–Türkiye</button>
+        <button class="topic-btn" onclick="filterColumns('ortadogu', this)">Orta Doğu</button>
+        <button class="topic-btn" onclick="filterColumns('yasam', this)">Yaşam</button>
+      </div>
+    </div>
+
+    <section class="writers-grid" id="kose-list">
+      <article class="writer-card" data-topic="gundem"
+        data-cat="Köşe Yazısı • Gündem"
+        data-title="Gürültü Azaldığında Ne Kalır?"
+        data-meta="Hakan Aydın • Kıdemli Köşe Yazarı • 26 Aralık 2026"
+        data-body="Gündem akışı hızlandıkça her başlığa anında tepki vermek bir refleks haline geliyor. Oysa 24 saat sonra hatırlanan meselelerin sayısı genellikle bir ya da ikidir.||Türkiye'de kamu tartışmalarının olgunlaşması için hız kadar doğrulama ve bağlam alışkanlığına ihtiyaç var.">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Istanbul_skyline_at_dusk.jpg/640px-Istanbul_skyline_at_dusk.jpg" alt="İstanbul gündem" loading="lazy" />
+        <div class="writer-body">
+          <div class="writer-name">Hakan Aydın</div>
+          <div class="writer-role">Gündem • Kıdemli Köşe Yazarı</div>
+          <h4>Gürültü Azaldığında Ne Kalır?</h4>
+          <p style="font-size:13px;color:var(--muted);margin:0;">Anlık reflekslerin ötesinde kalıcı gündem başlıklarını ayırt etme notu.</p>
+        </div>
+      </article>
+
+      <article class="writer-card" data-topic="ekonomi"
+        data-cat="Köşe Yazısı • Ekonomi &amp; Türkiye"
+        data-title="2027'ye Girerken Üretim, Enerji ve Güven Dengesi"
+        data-meta="Hakan Aydın • Kıdemli Köşe Yazarı • 26 Aralık 2026"
+        data-body="Türkiye ekonomisinin geleceği yalnızca kısa vadeli fiyat hareketleriyle değil, verimlilik artışı ve enerji faturasının kompozisyonuyla ölçülecek.||İhracatta katma değer yükselirken iç piyasada öngörülebilirlik sağlandığında yatırım iştahı kalıcı hale gelir.">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Stylised_atom_with_three_Bohr_model_orbits_and_stylised_nucleus.svg/640px-Stylised_atom_with_three_Bohr_model_orbits_and_stylised_nucleus.svg.png" alt="Ekonomi ve enerji" loading="lazy" />
+        <div class="writer-body">
+          <div class="writer-name">Hakan Aydın</div>
+          <div class="writer-role">Ekonomi Geleceği &amp; Türkiye</div>
+          <h4>2027'ye Girerken Üretim, Enerji ve Güven Dengesi</h4>
+          <p style="font-size:13px;color:var(--muted);margin:0;">Verimlilik, enerji maliyeti ve ihracat dönüşümü üzerine değerlendirme.</p>
+        </div>
+      </article>
+
+      <article class="writer-card" data-topic="abd"
+        data-cat="Köşe Yazısı • ABD–Türkiye İlişkileri"
+        data-title="İttifak, Rekabet ve Pragmatik Diplomasi"
+        data-meta="Hakan Aydın • Kıdemli Köşe Yazarı • 26 Aralık 2026"
+        data-body="ABD–Türkiye hattında ilişkiler tek bir dosyaya sıkışmıyor; savunma sanayiinden ticaret koridorlarına kadar çok katmanlı bir pazarlık alanı sürüyor.||Ankara'nın bu denklemde en güçlü kartı, karşılıklı çıkarı somut projelere bağlayan tutarlı diplomasi.">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/US_Capitol_west_side.JPG/640px-US_Capitol_west_side.JPG" alt="Washington ABD Kongre Binası" loading="lazy" />
+        <div class="writer-body">
+          <div class="writer-name">Hakan Aydın</div>
+          <div class="writer-role">ABD–Türkiye İlişkileri</div>
+          <h4>İttifak, Rekabet ve Pragmatik Diplomasi</h4>
+          <p style="font-size:13px;color:var(--muted);margin:0;">Savunma, ticaret ve bölgesel dosyalar ekseninde ikili denge.</p>
+        </div>
+      </article>
+
+      <article class="writer-card" data-topic="ortadogu"
+        data-cat="Köşe Yazısı • Orta Doğu &amp; Türkiye"
+        data-title="Bölgesel Fırtınada Komşuluk ve Hat Güvenliği"
+        data-meta="Hakan Aydın • Kıdemli Köşe Yazarı • 26 Aralık 2026"
+        data-body="Orta Doğu'daki gerilim hatları Türkiye için doğrudan sınır güvenliği, lojistik ve insani diplomasi anlamına geliyor.||Çok aktörlü krizlerde iletişim kanallarını açık tutan denge politikaları öne çıkıyor.">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Gaziantep_Castle.jpg/640px-Gaziantep_Castle.jpg" alt="Bölge gündemi ve Gaziantep" loading="lazy" />
+        <div class="writer-body">
+          <div class="writer-name">Hakan Aydın</div>
+          <div class="writer-role">Orta Doğu &amp; Türkiye</div>
+          <h4>Bölgesel Fırtınada Komşuluk ve Hat Güvenliği</h4>
+          <p style="font-size:13px;color:var(--muted);margin:0;">Bölgesel krizlerde diplomasi, lojistik ve güvenlik başlıkları.</p>
+        </div>
+      </article>
+
+      <article class="writer-card" data-topic="yasam"
+        data-cat="Köşe Yazısı • Yaşam"
+        data-title="Şehirde Yavaşlamak: Takvimin Dışında Kalan Saatler"
+        data-meta="Hakan Aydın • Kıdemli Köşe Yazarı • 26 Aralık 2026"
+        data-body="Haftanın her dakikasını verimlilik tablosuna sığdırma çabası, kentte yaşayanların en temel ihtiyacını—dikkat dinlenmesini—aşındırıyor.||Bir kitabın ortasında durmak ya da plansız bir yürüyüş yapmak günün geri kalanını toparlar.">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Kaleici_Antalya.jpg/640px-Kaleici_Antalya.jpg" alt="Sakin kent yaşamı" loading="lazy" />
+        <div class="writer-body">
+          <div class="writer-name">Hakan Aydın</div>
+          <div class="writer-role">Yaşam • Kıdemli Köşe Yazarı</div>
+          <h4>Şehirde Yavaşlamak: Takvimin Dışında Kalan Saatler</h4>
+          <p style="font-size:13px;color:var(--muted);margin:0;">Kent yaşamında dikkat yorgunluğu ve gündelik denge üzerine deneme.</p>
+        </div>
+      </article>
+
+      <article class="writer-card" data-topic="gundem"
+        data-cat="Başyazı • Yönetim"
+        data-title="Hızlı Haber, Güvenilir Bağlam"
+        data-meta="Kerem Demir • CEO &amp; Genel Yayın Yönetmeni • 26 Aralık 2026"
+        data-body="Okurun vaktini boşa harcamayan, net ve teyitli başlıklar kurmak; hız ile doğruluk arasındaki çizgiyi bilinçli korumaktan geçer.||Ünsal Bıçakçı Haber'de amaç yalnızca günün gürültüsünü tekrarlamak değil, olayın arkasındaki bağlamı da görünür kılmaktır.">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Anitkabir_Ankara_Turkey.jpg/640px-Anitkabir_Ankara_Turkey.jpg" alt="Ankara başyazı" loading="lazy" />
+        <div class="writer-body">
+          <div class="writer-name">Kerem Demir</div>
+          <div class="writer-role">CEO &amp; Genel Yayın Yönetmeni</div>
+          <h4>Hızlı Haber, Güvenilir Bağlam</h4>
+          <p style="font-size:13px;color:var(--muted);margin:0;">Yayın kurulumuzun editöryel standardı ve okur sözü.</p>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <span><strong>Ünsal Bıçakçı A.Ş.</strong> • Künye: Kerem Demir • Elif Kaya • Hakan Aydın • Emre Arslan • Zeynep Şahin</span>
+      <span>unsalbicakci.com</span>
+    </footer>
+  </div>
+
+  <!-- Haber Okuma Penceresi -->
+  <div class="modal-backdrop" id="reader-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel" onclick="event.stopPropagation()">
+      <div class="modal-top">
+        <span class="cat-tag" id="modal-cat">HABER</span>
+        <button class="modal-close" type="button" onclick="closeModal()">Kapat (ESC)</button>
+      </div>
+      <div class="modal-body">
+        <img class="modal-img" id="modal-img" src="" alt="" />
+        <h2 class="modal-title" id="modal-title"></h2>
+        <div class="modal-meta" id="modal-meta"></div>
+        <div class="modal-text" id="modal-text"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showSlide(index, btn) {
+      document.querySelectorAll('.slide').forEach((s, i) => s.classList.toggle('active', i === index));
+      document.querySelectorAll('.num-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    let cur = 0;
+    setInterval(() => {
+      const slides = document.querySelectorAll('.slide');
+      const btns = document.querySelectorAll('.num-btn');
+      cur = (cur + 1) % slides.length;
+      showSlide(cur, btns[cur]);
+    }, 6000);
+
+    function filterNews(cat, btn) {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      const hero = document.getElementById('hero-area');
+      const illerHead = document.getElementById('iller-head');
+      const illerList = document.getElementById('iller-list');
+      const newsHead = document.getElementById('news-head');
+      const newsList = document.getElementById('news-list');
+      const koseHead = document.getElementById('kose-head');
+      const koseList = document.getElementById('kose-list');
+
+      // Tümünü gizlemeden önce sıfırla
+      hero.classList.toggle('hidden', cat !== 'tumu');
+      illerHead.classList.toggle('hidden', !(cat === 'tumu' || cat === 'iller'));
+      illerList.classList.toggle('hidden', !(cat === 'tumu' || cat === 'iller'));
+      newsHead.classList.toggle('hidden', (cat === 'iller' || cat === 'kose'));
+      newsList.classList.toggle('hidden', (cat === 'iller' || cat === 'kose'));
+      koseHead.classList.toggle('hidden', !(cat === 'tumu' || cat === 'kose'));
+      koseList.classList.toggle('hidden', !(cat === 'tumu' || cat === 'kose'));
+
+      if (cat === 'iller') {
+        filterCities('hepsi', document.querySelector('.city-btn'));
+        return;
+      }
+      if (cat === 'kose') {
+        filterColumns('hepsi', document.querySelector('.topic-btn'));
+        return;
+      }
+
+      document.querySelectorAll('.news-card').forEach(card => {
+        const show = (cat === 'tumu' || card.dataset.cat === cat);
+        card.classList.toggle('hidden', !show);
+      });
+    }
+
+    function filterCities(city, btn) {
+      document.querySelectorAll('.city-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      document.querySelectorAll('.city-card').forEach(card => {
+        const show = (city === 'hepsi' || card.dataset.city === city);
+        card.classList.toggle('hidden', !show);
+      });
+    }
+
+    function filterColumns(topic, btn) {
+      document.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      document.querySelectorAll('.writer-card').forEach(card => {
+        const show = (topic === 'hepsi' || card.dataset.topic === topic);
+        card.classList.toggle('hidden', !show);
+      });
+    }
+
+    const modal = document.getElementById('reader-modal');
+
+    function openModalFromEl(el) {
+      const imgEl = el.querySelector('img');
+      const title = el.dataset.title || el.querySelector('h4, h2, span')?.textContent || '';
+      const cat = el.dataset.cat || el.querySelector('.cat-tag')?.textContent || 'HABER';
+      const meta = el.dataset.meta || 'Ünsal Bıçakçı Haber';
+      const imgSrc = el.dataset.img || (imgEl ? imgEl.src : '');
+      const bodyRaw = el.dataset.body || el.querySelector('p')?.textContent || '';
+
+      document.getElementById('modal-cat').textContent = cat;
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-meta').textContent = meta;
+
+      const modalImg = document.getElementById('modal-img');
+      if (imgSrc) {
+        modalImg.src = imgSrc;
+        modalImg.alt = title;
+        modalImg.style.display = 'block';
+      } else {
+        modalImg.style.display = 'none';
+      }
+
+      const textBox = document.getElementById('modal-text');
+      textBox.innerHTML = '';
+      bodyRaw.split('||').forEach(part => {
+        const trimmed = part.trim();
+        if (!trimmed) return;
+        const p = document.createElement('p');
+        p.textContent = trimmed;
+        textBox.appendChild(p);
+      });
+
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.news-card, .city-card, .writer-card, .slide, .side-item').forEach(el => {
+      el.addEventListener('click', () => openModalFromEl(el));
+    });
+
+    modal.addEventListener('click', closeModal);
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+  </script>
+</body>
+</html>
